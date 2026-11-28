@@ -164,7 +164,7 @@ describe('Sessions (integration)', () => {
       const message = `${'word '.repeat(30)}end`;
 
       const id = await start(cookie, message);
-      const { title } = (await findSession(id)) ?? {};
+      const title = String((await findSession(id))?.title);
 
       expect(title.length).toBeLessThanOrEqual(SESSION_LIMITS.titleMaxLength);
       expect(title).toMatch(/^word( word)*…$/);
