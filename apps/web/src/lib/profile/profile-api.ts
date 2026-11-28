@@ -1,4 +1,4 @@
-import type { CreateProfileRequest, ProfileResponse, UploadedFileRef, UploadPurpose } from '@agent-app/contracts'
+import { PROFILE_FILE_PURPOSE, type CreateProfileRequest, type ProfileResponse, type UploadedFileRef } from '@agent-app/contracts'
 import { queryOptions } from '@tanstack/react-query'
 import { ApiError, apiFetch } from '@/lib/api/api-fetch'
 
@@ -20,9 +20,9 @@ export const profileQueryOptions = queryOptions({
 })
 
 // A file for the profile, uploaded before the profile is saved.
-export function uploadProfileFile(file: File, purpose: UploadPurpose = 'profile-file'): Promise<UploadedFileRef> {
+export function uploadProfileFile(file: File): Promise<UploadedFileRef> {
   const body = new FormData()
-  body.append('purpose', purpose)
+  body.append('purpose', PROFILE_FILE_PURPOSE)
   body.append('file', file)
   return apiFetch<UploadedFileRef>('/api/profiles/uploads', { method: 'POST', body })
 }

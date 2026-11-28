@@ -20,7 +20,8 @@ A pnpm + Turborepo monorepo:
   slug, tagline, agent name and persona, email sender and sidebar nav.
 - **Profile questions**: `PROFILE_FIELDS` in `packages/contracts/src/profile.ts`.
   The onboarding form, the server's validation and the agent's context are all
-  built from it.
+  built from it. A question is text, textarea, number, select, multi-select or
+  file; a file is uploaded to R2 before submit and committed with the profile.
 - **The agent**: its prompt is in
   `apps/server/src/app/sessions/agent/agent.constants.ts` and its tools in
   `agent-tools.factory.ts`. Each tool's `metadata` drives how its step shows in

@@ -2,9 +2,11 @@ import type { ProfileFieldDefinition } from '@agent-app/contracts'
 import { Controller, useFormContext } from 'react-hook-form'
 import { ChoiceChips } from '@/components/ui/choice-chips'
 import { FieldError } from '@/components/ui/field'
+import { FileDrop } from '@/components/ui/file-drop'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { PROFILE_FILE_ACCEPT, PROFILE_FILE_MAX_MB, PROFILE_FILE_TYPES_LABEL } from '@/lib/profile/profile.constants'
 import type { ProfileFormValues } from '@/lib/profile/profile.types'
 import type { FormRowProps } from '../onboarding.types'
 
@@ -83,6 +85,21 @@ function ProfileField({ field }: { field: ProfileFieldDefinition }) {
                     ))}
                   </SelectContent>
                 </Select>
+              </FormRow>
+            )
+          case 'file':
+            return (
+              <FormRow {...row} htmlFor={inputId}>
+                <FileDrop
+                  id={inputId}
+                  name={control.name}
+                  accept={PROFILE_FILE_ACCEPT}
+                  file={control.value instanceof File ? control.value : null}
+                  onFileChange={control.onChange}
+                  hint={`${PROFILE_FILE_TYPES_LABEL}, up to ${PROFILE_FILE_MAX_MB} MB`}
+                  invalid={Boolean(error)}
+                  aria-describedby={errorProps(labelId, error)['aria-describedby']}
+                />
               </FormRow>
             )
           case 'multi-select':

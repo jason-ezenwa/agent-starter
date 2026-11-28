@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import type { ProfileAnswers } from '@agent-app/contracts';
 import { HydratedDocument, Schema as MongooseSchema, Types } from 'mongoose';
+import type { StoredProfileAnswers } from './profile.types';
 
 // One per user; having one is what lets a user past onboarding.
 @Schema({ timestamps: true, collection: 'profiles', minimize: false })
@@ -8,9 +8,10 @@ export class Profile {
   @Prop({ required: true, type: Types.ObjectId, ref: 'User' })
   user: Types.ObjectId;
 
-  // Keyed by PROFILE_FIELDS, validated against them before saving.
+  // Keyed by PROFILE_FIELDS, validated against them before saving. A file
+  // answer is its committed file.
   @Prop({ required: true, type: MongooseSchema.Types.Mixed })
-  answers: ProfileAnswers;
+  answers: StoredProfileAnswers;
 
   createdAt: Date;
   updatedAt: Date;

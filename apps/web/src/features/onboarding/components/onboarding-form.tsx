@@ -1,12 +1,12 @@
-import { PROFILE_FIELDS } from '@agent-app/contracts'
+import { PROFILE_FIELDS, type UploadedFileRef } from '@agent-app/contracts'
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { ApiError } from '@/lib/api/api-fetch'
-import { createProfile } from '@/lib/profile/profile-api'
+import { createProfile, uploadProfileFile } from '@/lib/profile/profile-api'
 import { emptyProfileForm, parseProfileForm } from '@/lib/profile/profile-form'
-import { HTTP_CONFLICT } from '@/lib/profile/profile.constants'
+import { HTTP_BAD_REQUEST, HTTP_CONFLICT, HTTP_PAYLOAD_TOO_LARGE, PROFILE_FORM_ERRORS } from '@/lib/profile/profile.constants'
 import type { ProfileFormValues } from '@/lib/profile/profile.types'
 import type { OnboardingFormProps } from '../onboarding.types'
 import { ProfileFields } from './profile-fields'
@@ -15,6 +15,32 @@ import { ProfileFields } from './profile-fields'
 export function OnboardingForm({ onSaved, onAlreadyOnboarded }: OnboardingFormProps) {
   const [formError, setFormError] = useState<string | null>(null)
   const form = useForm<ProfileFormValues>({ defaultValues: emptyProfileForm(PROFILE_FIELDS) })
+
+  // Each chosen file, uploaded before the profile is saved. null when any upload was refused.
+  async function uploadFiles(files: Record<string, File>): Promise<Record<string, UploadedFileRef> | null> {
+    const entries = Object.entries(files)
+    const results = await Promise.allSettled(entries.map(([, file]) => uploadProfileFile(file)))
+    const uploads: Record<string, UploadedFileRef> = {}
+    let refused = false
+
+    results.forEach((result, index) => {
+      const key = entries[index][0]
+
+      if (result.status === 'fulfilled') {
+        uploads[key] = result.value
+        return
+      }
+
+      refused = true
+      const status = result.reason instanceof ApiError ? result.reason.status : null
+
+      if (status === HTTP_PAYLOAD_TOO_LARGE) form.setError(key, { message: PROFILE_FORM_ERRORS.tooLarge })
+      else if (status === HTTP_BAD_REQUEST) form.setError(key, { message: PROFILE_FORM_ERRORS.wrongType })
+      else setFormError('We could not upload your file. Try again.')
+    })
+
+    return refused ? null : uploads
+  }
 
   async function onSubmit(values: ProfileFormValues) {
     setFormError(null)
@@ -25,8 +51,11 @@ export function OnboardingForm({ onSaved, onAlreadyOnboarded }: OnboardingFormPr
       return
     }
 
+    const uploads = await uploadFiles(parsed.files)
+    if (!uploads) return
+
     try {
-      onSaved(await createProfile({ answers: parsed.answers }))
+      onSaved(await createProfile({ answers: { ...parsed.answers, ...uploads } }))
     } catch (error) {
       if (error instanceof ApiError && error.status === HTTP_CONFLICT) {
         onAlreadyOnboarded()

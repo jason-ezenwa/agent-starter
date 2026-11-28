@@ -29,13 +29,25 @@ const FIELDS: readonly ProfileFieldDefinition[] = [
       { value: 'c', label: 'C' },
     ],
   },
+  { key: 'doc', kind: 'file', label: 'Doc', required: false },
+  { key: 'photo', kind: 'file', label: 'Photo', required: true },
 ]
+
+const MB = 1024 * 1024
+
+function file(name: string, type: string, bytes = 1024) {
+  const chosen = new File(['x'], name, { type })
+  Object.defineProperty(chosen, 'size', { value: bytes })
+  return chosen
+}
+
+const photo = file('me.png', 'image/png')
 
 describe('parseProfileForm', () => {
   it('turns the form into answers: trimmed, numbers parsed, empty optional answers left out', () => {
-    const result = parseProfileForm(FIELDS, { role: ' Designer ', bio: '  ', years: '6', level: 'pro', topics: ['a', 'b'] })
+    const result = parseProfileForm(FIELDS, { role: ' Designer ', bio: '  ', years: '6', level: 'pro', topics: ['a', 'b'], doc: null, photo })
 
-    expect(result).toEqual({ ok: true, answers: { role: 'Designer', years: 6, level: 'pro', topics: ['a', 'b'] } })
+    expect(result).toEqual({ ok: true, answers: { role: 'Designer', years: 6, level: 'pro', topics: ['a', 'b'] }, files: { photo } })
   })
 
   it('names what each required question is missing', () => {
@@ -43,12 +55,26 @@ describe('parseProfileForm', () => {
 
     expect(result).toEqual({
       ok: false,
-      errors: { role: 'Answer this question', years: 'Answer this question', level: 'Choose an option', topics: 'Choose at least one' },
+      errors: {
+        role: 'Answer this question',
+        years: 'Answer this question',
+        level: 'Choose an option',
+        topics: 'Choose at least one',
+        photo: 'Add a file',
+      },
     })
   })
 
   it('refuses answers over their limits', () => {
-    const result = parseProfileForm(FIELDS, { role: 'A much longer role', bio: '', years: '61', level: 'boss', topics: ['a', 'b', 'c'] })
+    const result = parseProfileForm(FIELDS, {
+      role: 'A much longer role',
+      bio: '',
+      years: '61',
+      level: 'boss',
+      topics: ['a', 'b', 'c'],
+      doc: file('notes.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
+      photo: file('big.png', 'image/png', 5 * MB + 1),
+    })
 
     expect(result).toEqual({
       ok: false,
@@ -57,20 +83,29 @@ describe('parseProfileForm', () => {
         years: 'Use a whole number from 0 to 60',
         level: 'Choose an option',
         topics: 'Choose up to 2',
+        doc: 'Use a PDF, PNG or JPG',
+        photo: 'That file is over 5 MB',
       },
     })
   })
 
   it('refuses a number with a fraction', () => {
-    expect(parseProfileForm(FIELDS, { role: 'A', years: '2.5', level: 'new', topics: ['a'] })).toMatchObject({ ok: false, errors: { years: expect.any(String) } })
+    expect(parseProfileForm(FIELDS, { role: 'A', years: '2.5', level: 'new', topics: ['a'], photo })).toMatchObject({ ok: false, errors: { years: expect.any(String) } })
+  })
+
+  it('takes a file of unknown type by its extension, and uploads it with its real type', () => {
+    const result = parseProfileForm(FIELDS, { role: 'A', years: '1', level: 'new', topics: ['a'], photo: file('me.JPEG', '') })
+
+    expect(result.ok && result.files.photo.type).toBe('image/jpeg')
   })
 })
 
 describe('formatAnswer', () => {
-  it('shows option labels, lists joined, and a dash when unanswered', () => {
+  it('shows option labels, lists joined, file names, and a dash when unanswered', () => {
     expect(formatAnswer(FIELDS[3], 'pro')).toBe('Pro')
     expect(formatAnswer(FIELDS[4], ['a', 'c'])).toBe('A, C')
     expect(formatAnswer(FIELDS[2], 6)).toBe('6')
     expect(formatAnswer(FIELDS[1], undefined)).toBe('–')
+    expect(formatAnswer(FIELDS[5], { originalName: 'brief.pdf', mimeType: 'application/pdf', size: 10 })).toBe('brief.pdf')
   })
 })
