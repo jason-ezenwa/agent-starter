@@ -11,10 +11,23 @@ A pnpm + Turborepo monorepo:
 | --- | --- |
 | `apps/server` | NestJS API on MongoDB (Mongoose), with Better Auth for email and password sign-in |
 | `apps/web` | React 19 + Vite single-page app, styled with Tailwind v4 and shadcn components |
+| `apps/e2e` | Playwright browser tests against the whole stack |
 | `packages/contracts` | Types, constants and schemas shared by the web app and the server (`@agent-app/contracts`), including the app config |
 | `packages/lint-rules` | Custom lint rules both apps load through oxlint |
 
 ## Making it yours
+
+Start with `pnpm init-app`, which renames the app everywhere (display name,
+slug, database, bucket, package scope) and sets its brand colours, then run
+`pnpm install`:
+
+```bash
+pnpm init-app --name "Acme Helper" --agent Ada --tagline "Help when you need it" \
+  --email hello@acme.com --primary "#2f5d8a" --secondary "#7a4b8c"
+```
+
+Only `--name` is required; `pnpm init-app --help` lists the rest. It can run
+again later. The rest is by hand:
 
 - **App config**: `packages/contracts/src/app-config.ts` holds the app's name,
   slug, tagline, agent name and persona, email sender and sidebar nav.
@@ -58,6 +71,9 @@ See [AGENTS.md](AGENTS.md).
 | `pnpm lint` | oxlint in every workspace |
 | `pnpm test` | Unit tests in every workspace |
 | `pnpm test:integration` | Integration tests in every workspace |
+| `pnpm test:e2e` | Browser tests: builds and starts the whole stack, then runs Playwright |
+| `pnpm test:scripts` | Tests for the repository scripts |
+| `pnpm init-app` | Rename and re-colour the app (see Making it yours) |
 
 Each also runs per app, for example `pnpm --filter server test:integration`.
 
@@ -73,6 +89,10 @@ cover, next to that module's fixtures.
 | --- | --- | --- |
 | `apps/server` | `__integration__/*.integration.spec.ts` | The full Nest app on an in-memory MongoDB replica set, with the real migrations applied |
 | `apps/web` | `__integration__/*.integration.test.tsx` | jsdom and the real route tree, with the API mocked by MSW |
+| `apps/e2e` | `tests/*.spec.ts` | Chromium against the built web app and API on an in-memory MongoDB, with Anthropic and Resend faked at the network layer (`fake-apis.mjs`), so no keys are needed |
+
+CI's Template CI workflow runs the browser test, then renames the app with
+`pnpm init-app` and runs every check again on the renamed copy.
 
 The shared harness:
 
