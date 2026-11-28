@@ -12,7 +12,7 @@ const calloutVariants = cva(
     variants: {
       tone: {
         progress: "bg-card ring-1 ring-border *:data-[slot=callout-lead]:text-muted-foreground",
-        review: "bg-fit-tint *:data-[slot=callout-lead]:text-fit",
+        review: "bg-brand-tint *:data-[slot=callout-lead]:text-brand",
         danger: "bg-destructive-tint text-destructive-ink *:data-[slot=callout-lead]:text-destructive-ink",
       },
     },

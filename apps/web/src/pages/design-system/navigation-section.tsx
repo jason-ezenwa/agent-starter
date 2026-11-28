@@ -80,7 +80,7 @@ export function NavigationSection() {
         <Specimen label="Meters: soft track (usage), line track (on a sheet)">
           <div className="flex max-w-60 flex-col gap-3">
             <Meter min={0} max={10} value={4} aria-label="Sessions used" />
-            <Meter track="line" min={0} max={100} value={79} aria-label="Requirements score" />
+            <Meter track="line" min={0} max={100} value={79} aria-label="Progress" />
           </div>
         </Specimen>
       </div>

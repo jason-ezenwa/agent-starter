@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/input'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '@/components/ui/input-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { SPECIMEN_CHOICES, SPECIMEN_COUNTRIES } from './design-system.constants'
 import { Section, Specimen } from './section.tsx'
 
 export function FormSection() {
@@ -74,24 +75,9 @@ export function FormSection() {
   )
 }
 
-const SPECIMEN_CHOICES = [
-  { value: 'remote', label: 'Remote' },
-  { value: 'hybrid', label: 'Hybrid' },
-  { value: 'onsite', label: 'Onsite' },
-] as const
-
-const SPECIMEN_COUNTRIES = [
-  { value: 'GH', label: 'Ghana' },
-  { value: 'KE', label: 'Kenya' },
-  { value: 'NG', label: 'Nigeria' },
-  { value: 'ZA', label: 'South Africa' },
-  { value: 'GB', label: 'United Kingdom' },
-  { value: 'US', label: 'United States' },
-] as const
-
 function ProfileControls() {
-  const [roles, setRoles] = useState(['Senior Product Engineer', 'Founding Engineer'])
-  const [setups, setSetups] = useState<string[]>(['remote'])
+  const [roles, setRoles] = useState(['Research', 'Planning'])
+  const [setups, setSetups] = useState<string[]>(['email'])
   const [file, setFile] = useState<File | null>(null)
   const [country, setCountry] = useState('NG')
   const [currency, setCurrency] = useState('USD')
@@ -101,11 +87,11 @@ function ProfileControls() {
       <Specimen label="Chip input, choice chips, suffixed input and combobox">
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="ds-chips">Target roles</FieldLabel>
-            <ChipInput id="ds-chips" placeholder="Add a role" max={3} value={roles} onChange={setRoles} />
+            <FieldLabel htmlFor="ds-chips">Topics</FieldLabel>
+            <ChipInput id="ds-chips" placeholder="Add a topic" max={3} value={roles} onChange={setRoles} />
           </Field>
           <Field>
-            <FieldLabel id="ds-choices-label">Work setup</FieldLabel>
+            <FieldLabel id="ds-choices-label">Ways to reach you</FieldLabel>
             <ChoiceChips aria-labelledby="ds-choices-label" options={SPECIMEN_CHOICES} value={setups} onChange={setSetups} />
           </Field>
           <Field>
@@ -118,12 +104,12 @@ function ProfileControls() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="ds-salary">Salary floor</FieldLabel>
+            <FieldLabel htmlFor="ds-budget">Monthly budget</FieldLabel>
             <div className="flex gap-2">
               <InputGroup>
-                <InputGroupInput id="ds-salary" inputMode="numeric" defaultValue="60,000" />
+                <InputGroupInput id="ds-budget" inputMode="numeric" defaultValue="2,000" />
                 <InputGroupAddon align="inline-end">
-                  <InputGroupText>per year</InputGroupText>
+                  <InputGroupText>per month</InputGroupText>
                 </InputGroupAddon>
               </InputGroup>
               <Select value={currency} onValueChange={setCurrency}>

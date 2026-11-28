@@ -12,7 +12,7 @@ const badgeVariants = cva(
         ready: "bg-status-ready text-status-ready-foreground",
         working: "bg-status-working text-status-working-foreground",
         neutral: "bg-muted text-muted-foreground",
-        beta: "gap-2 rounded-full bg-beta-tint px-2.5 text-beta before:size-1.5 before:rounded-full before:bg-beta",
+        brand: "gap-2 rounded-full bg-brand-tint px-2.5 text-brand before:size-1.5 before:rounded-full before:bg-brand",
       },
     },
     defaultVariants: {
