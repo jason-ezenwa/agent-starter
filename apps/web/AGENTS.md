@@ -16,7 +16,7 @@
   not `text-sm` and friends. Each role owns its weight, so don't add
   `font-medium` or a tracking class.
 - `text-title` is the heading of a screen built around a single action (New
-  application, sign in, onboarding). Headings in documents and output panels
+  session, sign in, onboarding). Headings in documents and output panels
   use `text-doc-title`.
 - Icons are Phosphor, imported one at a time from
   `@phosphor-icons/react/dist/csr/<IconName>`.
