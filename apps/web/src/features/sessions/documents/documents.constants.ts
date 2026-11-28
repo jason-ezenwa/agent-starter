@@ -5,7 +5,7 @@ import type { IconComponent } from '@/components/session/session.types'
 // The only document list the web app keeps: each kind picks a card's look, the
 // panel tab and the route that fetches it.
 export const DOCUMENT_KIND_DISPLAY: Record<DocumentKind, { label: string; icon: IconComponent }> = {
-  note: { label: 'Notes', icon: NoteIcon },
+  note: { label: 'Note', icon: NoteIcon },
 }
 
 // What each panel tab says before it has a document.
