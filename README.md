@@ -117,7 +117,7 @@ Change them to suit yours.
 | Models | `claude-sonnet-5-5` at medium effort, up to 10 steps a turn | `AGENT_MODEL`, `AGENT_EFFORT`, `AGENT_MAX_STEPS` in `agent.constants.ts` |
 | Model disclosure | The agent may say it is built on Anthropic's technology only when asked | `AGENT_PERSONA` in `app-config.ts` |
 | Uploads | PDF, PNG or JPEG up to 5 MB, under `pending/` until committed, in Cloudflare R2 | `UPLOAD_PURPOSES` in `packages/contracts/src/uploads.ts`, [docs/r2-setup.md](docs/r2-setup.md) |
-| Email | Resend, from `APP_CONFIG.email.from`; strict verification (no session until verified) | `apps/server/src/lib/email`, `apps/server/src/lib/auth.ts` |
+| Email | Resend, from `APP_CONFIG.email.from` (Resend's test sender, which only reaches your own Resend account's address, until you verify a domain); strict verification (no session until verified) | `apps/server/src/lib/email`, `apps/server/src/lib/auth.ts` |
 
 ## License
 

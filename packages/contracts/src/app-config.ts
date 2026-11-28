@@ -9,8 +9,9 @@ export const APP_CONFIG = {
     name: "Assistant",
   },
   email: {
-    // The domain must be verified in Resend. EMAIL_FROM overrides it.
-    from: "Agent App <noreply@example.com>",
+    // Resend's test sender reaches only your Resend account's own address. Use a
+    // verified domain before anyone else signs up. EMAIL_FROM overrides it.
+    from: "Agent App <onboarding@resend.dev>",
   },
 } as const;
 
