@@ -1,5 +1,6 @@
 import { useRef, useState, type DragEvent } from "react"
 import { FileDocIcon } from "@phosphor-icons/react/dist/csr/FileDoc"
+import { FileImageIcon } from "@phosphor-icons/react/dist/csr/FileImage"
 import { FilePdfIcon } from "@phosphor-icons/react/dist/csr/FilePdf"
 import { UploadSimpleIcon } from "@phosphor-icons/react/dist/csr/UploadSimple"
 import { XIcon } from "@phosphor-icons/react/dist/csr/X"
@@ -28,7 +29,11 @@ function FileDrop({
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
   const showFile = file && !invalid
-  const FileIcon = file?.name.toLowerCase().endsWith(".docx") ? FileDocIcon : FilePdfIcon
+  const FileIcon = file?.name.toLowerCase().endsWith(".docx")
+    ? FileDocIcon
+    : file?.type.startsWith("image/")
+      ? FileImageIcon
+      : FilePdfIcon
 
   function onDrop(event: DragEvent<HTMLLabelElement>) {
     event.preventDefault()

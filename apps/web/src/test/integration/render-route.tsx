@@ -35,7 +35,12 @@ export function sessionResponse(user: TestUser = TEST_USER) {
 
 export const TEST_PROFILE: ProfileResponse = {
   id: 'profile-1',
-  answers: { role: 'Product designer', 'experience-level': 'experienced', goals: 'Plan my week.' },
+  answers: {
+    role: 'Product designer',
+    'experience-level': 'experienced',
+    goals: 'Plan my week.',
+    'reference-file': { originalName: 'brief.pdf', mimeType: 'application/pdf', size: 2048 },
+  },
   createdAt: '2026-01-02T00:00:00.000Z',
 }
 

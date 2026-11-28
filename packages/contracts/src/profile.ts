@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  UPLOAD_KEY_PATTERN,
+  UPLOAD_PURPOSES,
+  type UploadedFileRef,
+  type UploadMimeType,
+} from "./uploads.js";
 
 export type ProfileFieldOption = { value: string; label: string };
 
@@ -9,6 +15,11 @@ type BaseField = {
   hint?: string;
   required: boolean;
 };
+
+// Every file question uploads under this purpose, which sets its types and size.
+export const PROFILE_FILE_PURPOSE = "profile-file";
+
+export const PROFILE_FILE_LIMITS = UPLOAD_PURPOSES[PROFILE_FILE_PURPOSE];
 
 // One question on the onboarding form. The form, the server's validation and
 // the agent's context are all built from this list.
@@ -21,7 +32,9 @@ export type ProfileFieldDefinition =
       kind: "multi-select";
       options: readonly ProfileFieldOption[];
       maxItems: number;
-    });
+    })
+  // Uploaded before the profile is saved, and kept once it is.
+  | (BaseField & { kind: "file" });
 
 export type ProfileFieldKind = ProfileFieldDefinition["kind"];
 
@@ -54,11 +67,35 @@ export const PROFILE_FIELDS = [
     required: false,
     maxLength: 1000,
   },
+  {
+    key: "reference-file",
+    kind: "file",
+    label: "A file for context",
+    required: false,
+  },
 ] as const satisfies readonly ProfileFieldDefinition[];
 
-export type ProfileAnswerValue = string | number | string[];
+// A saved file answer, as the user sees it.
+export type ProfileFileAnswer = {
+  originalName: string;
+  mimeType: UploadMimeType;
+  size: number;
+};
+
+export type ProfileAnswerValue = string | number | string[] | ProfileFileAnswer;
 
 export type ProfileAnswers = Record<string, ProfileAnswerValue>;
+
+// What onboarding sends: a file question's answer is its upload.
+export type ProfileAnswerInput = string | number | string[] | UploadedFileRef;
+
+export type ProfileAnswerInputs = Record<string, ProfileAnswerInput>;
+
+export function isFileField(
+  field: ProfileFieldDefinition,
+): field is Extract<ProfileFieldDefinition, { kind: "file" }> {
+  return field.kind === "file";
+}
 
 function valueSchema(field: ProfileFieldDefinition): z.ZodType {
   switch (field.kind) {
@@ -75,6 +112,11 @@ function valueSchema(field: ProfileFieldDefinition): z.ZodType {
         .min(1)
         .max(field.maxItems)
         .refine((values) => new Set(values).size === values.length);
+    case "file":
+      return z.strictObject({
+        key: z.string().regex(UPLOAD_KEY_PATTERN),
+        mimeType: z.enum(PROFILE_FILE_LIMITS.mimeTypes),
+      });
   }
 }
 
@@ -94,7 +136,7 @@ export function profileAnswersSchemaFor(
 
 export const profileAnswersSchema = profileAnswersSchemaFor(PROFILE_FIELDS);
 
-export type CreateProfileRequest = { answers: ProfileAnswers };
+export type CreateProfileRequest = { answers: ProfileAnswerInputs };
 
 export type ProfileResponse = {
   id: string;

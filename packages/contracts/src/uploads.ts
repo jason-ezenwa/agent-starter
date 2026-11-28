@@ -32,6 +32,9 @@ export const UPLOAD_PURPOSE_VALUES = Object.keys(
   UPLOAD_PURPOSES,
 ) as UploadPurpose[];
 
+// Keys are joined into object paths, so only a generated nanoid key is allowed.
+export const UPLOAD_KEY_PATTERN = /^[A-Za-z0-9_-]{21}\.[a-z0-9]{2,5}$/;
+
 // What an upload returns, sent back to refer to that file.
 export type UploadedFileRef = {
   key: string;

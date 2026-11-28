@@ -1,7 +1,7 @@
 import {
   profileAnswersSchema,
   type CreateProfileRequest,
-  type ProfileAnswers,
+  type ProfileAnswerInputs,
 } from '@agent-app/contracts';
 import { Transform } from 'class-transformer';
 import { IsObject, ValidateBy } from 'class-validator';
@@ -26,5 +26,5 @@ export class CreateProfileDto implements CreateProfileRequest {
   @Transform(parseAnswers)
   @IsObject()
   @IsProfileAnswers()
-  answers: ProfileAnswers;
+  answers: ProfileAnswerInputs;
 }

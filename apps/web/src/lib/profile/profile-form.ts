@@ -1,23 +1,52 @@
-import type { ProfileAnswers, ProfileFieldDefinition } from '@agent-app/contracts'
-import { PROFILE_FORM_ERRORS, WHOLE_NUMBER } from './profile.constants'
-import type { ProfileFormErrors, ProfileFormValues } from './profile.types'
+import {
+  FILE_EXTENSIONS,
+  PROFILE_FILE_LIMITS,
+  type ProfileAnswerInputs,
+  type ProfileFieldDefinition,
+  type UploadMimeType,
+} from '@agent-app/contracts'
+import { PROFILE_FORM_ERRORS, UNKNOWN_FILE_TYPES, WHOLE_NUMBER } from './profile.constants'
+import type { ProfileFormErrors, ProfileFormValue, ProfileFormValues } from './profile.types'
 
-// An empty form: a list for each multi-select, text for the rest.
+// An empty form: a list for each multi-select, no file for a file, text for the rest.
 export function emptyProfileForm(fields: readonly ProfileFieldDefinition[]): ProfileFormValues {
-  return Object.fromEntries(fields.map((field) => [field.key, field.kind === 'multi-select' ? [] : '']))
+  return Object.fromEntries(
+    fields.map((field) => [field.key, field.kind === 'multi-select' ? [] : field.kind === 'file' ? null : '']),
+  )
 }
 
-function isEmpty(value: string | string[]): boolean {
+function isEmpty(value: ProfileFormValue): boolean {
+  if (value === null) return true
+  if (value instanceof File) return false
   return Array.isArray(value) ? value.length === 0 : value.trim() === ''
 }
 
-function fieldError(field: ProfileFieldDefinition, value: string | string[]): string | null {
+function fileMimeType(file: File): UploadMimeType | null {
+  const allowed: readonly string[] = PROFILE_FILE_LIMITS.mimeTypes
+  if (allowed.includes(file.type)) return file.type as UploadMimeType
+  if (!UNKNOWN_FILE_TYPES.includes(file.type)) return null
+  const extension = file.name.split('.').pop()?.toLowerCase()
+  const byExtension = extension === 'jpeg' ? 'jpg' : extension
+  return PROFILE_FILE_LIMITS.mimeTypes.find((mimeType) => FILE_EXTENSIONS[mimeType] === byExtension) ?? null
+}
+
+function fileError(value: ProfileFormValue): string | null {
+  if (!(value instanceof File)) return PROFILE_FORM_ERRORS.addFile
+  if (!fileMimeType(value)) return PROFILE_FORM_ERRORS.wrongType
+  return value.size > PROFILE_FILE_LIMITS.maxBytes ? PROFILE_FORM_ERRORS.tooLarge : null
+}
+
+function fieldError(field: ProfileFieldDefinition, value: ProfileFormValue): string | null {
   if (isEmpty(value)) {
     if (!field.required) return null
     if (field.kind === 'select') return PROFILE_FORM_ERRORS.choose
     if (field.kind === 'multi-select') return PROFILE_FORM_ERRORS.chooseSome
+    if (field.kind === 'file') return PROFILE_FORM_ERRORS.addFile
     return PROFILE_FORM_ERRORS.required
   }
+
+  if (field.kind === 'file') return fileError(value)
+  if (value === null || value instanceof File) return PROFILE_FORM_ERRORS.required
 
   switch (field.kind) {
     case 'text':
@@ -35,16 +64,25 @@ function fieldError(field: ProfileFieldDefinition, value: string | string[]): st
   }
 }
 
-// The answers the server takes, or each field's error. Empty optional answers are left out.
-export function parseProfileForm(
-  fields: readonly ProfileFieldDefinition[],
-  values: ProfileFormValues,
-): { ok: true; answers: ProfileAnswers } | { ok: false; errors: ProfileFormErrors } {
+// Uploaded with its real type, which the server checks.
+function withMimeType(file: File): File {
+  const mimeType = fileMimeType(file) ?? file.type
+  return file.type === mimeType ? file : new File([file], file.name, { type: mimeType })
+}
+
+export type ParsedProfileForm =
+  | { ok: true; answers: ProfileAnswerInputs; files: Record<string, File> }
+  | { ok: false; errors: ProfileFormErrors }
+
+// The answers the server takes, plus the files to upload first, or each field's error.
+// Empty optional answers are left out.
+export function parseProfileForm(fields: readonly ProfileFieldDefinition[], values: ProfileFormValues): ParsedProfileForm {
   const errors: ProfileFormErrors = {}
-  const answers: ProfileAnswers = {}
+  const answers: ProfileAnswerInputs = {}
+  const files: Record<string, File> = {}
 
   for (const field of fields) {
-    const value = values[field.key] ?? ''
+    const value = values[field.key] ?? null
     const error = fieldError(field, value)
 
     if (error) {
@@ -52,10 +90,11 @@ export function parseProfileForm(
       continue
     }
 
-    if (isEmpty(value)) continue
-    if (field.kind === 'number') answers[field.key] = Number(String(value).trim())
+    if (value === null || isEmpty(value)) continue
+    if (value instanceof File) files[field.key] = withMimeType(value)
+    else if (field.kind === 'number') answers[field.key] = Number(String(value).trim())
     else answers[field.key] = Array.isArray(value) ? value : value.trim()
   }
 
-  return Object.keys(errors).length > 0 ? { ok: false, errors } : { ok: true, answers }
+  return Object.keys(errors).length > 0 ? { ok: false, errors } : { ok: true, answers, files }
 }

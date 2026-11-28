@@ -1,11 +1,11 @@
 import { BadRequestException } from '@nestjs/common';
+import { UPLOAD_KEY_PATTERN } from '@agent-app/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   assertMimeTypeMatchesKey,
   buildStorageFolder,
   decodeOriginalName,
   encodeOriginalName,
-  UPLOAD_KEY_PATTERN,
 } from './storage.utils';
 
 const PNG = 'image/png';
