@@ -18,7 +18,7 @@ const buttonVariants = cva(
         destructive:
           "border-border bg-secondary text-destructive-ink hover:border-destructive hover:bg-destructive-tint",
         link: "text-foreground underline underline-offset-3 hover:text-primary",
-        beta: "bg-beta text-beta-foreground hover:bg-beta/90",
+        brand: "bg-brand text-brand-foreground hover:bg-brand/90",
       },
       size: {
         default:

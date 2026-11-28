@@ -28,8 +28,10 @@ A pnpm + Turborepo monorepo:
   `TOOL_ICON_COMPONENTS` on the web.
 - **Documents**: what tools save beside the chat. Add a kind to
   `DOCUMENT_KINDS`, then its schema, response and panel view.
-- **Look**: the design tokens are in `apps/web/src/index.css`, the mark in
-  `apps/web/src/components/brand/mark.tsx`.
+- **Look**: the brand's colours and typeface are in
+  `apps/web/src/brand.css`; every other token in `apps/web/src/index.css`
+  reads from them. The mark is `apps/web/src/components/brand/mark.tsx`, with
+  the browser tab icon in `apps/web/public/favicon.svg`.
 
 ## Running locally
 
@@ -98,7 +100,8 @@ See that package's README for which app runs which rule.
 
 ## Design system
 
-The web app's tokens live in `apps/web/src/index.css` and every primitive is
+The web app's tokens live in `apps/web/src/index.css` (the brand's colours and
+typeface in `apps/web/src/brand.css`) and every primitive is
 shown on the `/design-system` page of the dev server. See
 [apps/web/AGENTS.md](apps/web/AGENTS.md) for how to build UI with them.
 
