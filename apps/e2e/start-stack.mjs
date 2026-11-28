@@ -3,6 +3,7 @@
 // faked at the network layer, and the built web app. Playwright runs it as its
 // web server and stops it when the tests end.
 import { spawn, spawnSync } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
 import { rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { MongoMemoryReplSet } from 'mongodb-memory-server'
@@ -70,7 +71,8 @@ const serverEnv = {
   PORT: String(API_PORT),
   APP_ENV: 'local',
   BETTER_AUTH_URL: API_URL,
-  BETTER_AUTH_SECRET: 'e2e-secret-that-is-at-least-32-characters',
+  // A fresh secret each run: sessions only need to outlive the tests.
+  BETTER_AUTH_SECRET: randomBytes(32).toString('base64'),
   FRONTEND_URL: WEB_URL,
   APP_ANTHROPIC_API_KEY: 'e2e-anthropic-key',
   RESEND_API_KEY: 'e2e-resend-key',
