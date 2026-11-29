@@ -1,10 +1,9 @@
-// Preloaded into the server process (node --import) so the stack runs with no
-// real keys: Anthropic and Resend are answered here, at the network layer.
+// Preloaded into the server process, so the stack runs with no real keys.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
-import { AGENT_REPLY, NOTE, OUTBOX_DIR } from './stack.constants.mjs'
+import { AGENT_REPLY, NOTE, OUTBOX_DIR } from './e2e.constants.mjs'
 
 const encoder = new TextEncoder()
 
@@ -39,7 +38,6 @@ function hasToolResult(body) {
 mkdirSync(OUTBOX_DIR, { recursive: true })
 
 const server = setupServer(
-  // Saves a note on the first step of a turn, then answers once the tool has run.
   http.post('https://api.anthropic.com/v1/messages', async ({ request }) => {
     const body = await request.json()
     return hasToolResult(body)

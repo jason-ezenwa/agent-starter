@@ -5,7 +5,7 @@ function optionLabel(field: ProfileFieldDefinition, value: string): string {
   return field.options.find((option) => option.value === value)?.label ?? value
 }
 
-// An answer as the user reads it: an option's label, not its value, and a file's name. Unanswered shows a dash.
+// An option shows its label and a file its name.
 export function formatAnswer(field: ProfileFieldDefinition, value: ProfileAnswerValue | undefined): string {
   if (value === undefined) return '–'
   if (Array.isArray(value)) return value.map((item) => optionLabel(field, item)).join(', ')

@@ -1,13 +1,7 @@
 #!/usr/bin/env node
-// Makes the template your app: its name, slug, agent, tagline, email sender and
-// brand colours. Run it from the repository root, then `pnpm install`.
-//
-//   pnpm init-app --name "Acme Helper" [--slug acme-helper] [--agent Ada]
-//     [--tagline "..."] [--email hello@acme.com] [--primary #2f5d8a] [--secondary #7a4b8c]
-
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 import {
   brandShades,
@@ -18,25 +12,7 @@ import {
   rewriteBrandCss,
   rewriteFavicon,
 } from "./init-app.utils.mjs";
-
-const ROOT = resolve(import.meta.dirname, "../..");
-const APP_CONFIG = "packages/contracts/src/app-config.ts";
-const BRAND_CSS = "apps/web/src/brand.css";
-const FAVICON = "apps/web/public/favicon.svg";
-// CI that only the template needs: it checks this script on every pull request.
-const TEMPLATE_ONLY = [".github/workflows/template-rename.yml"];
-// The script itself and the licence keep their words.
-const UNTOUCHED = [/^scripts\/init-app\//, /^LICENSE$/];
-
-const USAGE = `Usage: pnpm init-app --name "Acme Helper" [options]
-
-  --name        The app's display name (required)
-  --slug        Lowercase and hyphenated; defaults to the name, slugified
-  --agent       The agent's name
-  --tagline     The line under the name on the landing page
-  --email       The sender address; the display name follows --name
-  --primary     Hex colour for buttons, focus rings and the mark
-  --secondary   Hex colour for avatars, meters, tiles and ready pills`;
+import { APP_CONFIG, BRAND_CSS, FAVICON, ROOT, TEMPLATE_ONLY, UNTOUCHED, USAGE } from "./init-app.constants.mjs";
 
 const { values } = parseArgs({
   options: {
@@ -80,10 +56,10 @@ for (const path of tracked) {
   try {
     buffer = readFileSync(file);
   } catch {
-    continue; // Deleted in the working tree.
+    continue;
   }
 
-  if (buffer.includes(0)) continue; // Binary: fonts, images.
+  if (buffer.includes(0)) continue; // Binary
 
   const before = buffer.toString("utf8");
   let after = renameText(before, current, options);

@@ -1,8 +1,6 @@
 name: Template rename check
 
-# Template only: renames and re-colours the app with `pnpm init-app`, then runs
-# every check on the renamed copy. `pnpm init-app` deletes this file, so apps
-# made from the template don't carry it.
+# Template only: `pnpm init-app` deletes this file.
 on:
   pull_request:
   push:
@@ -45,7 +43,6 @@ jobs:
       - name: The template-only workflow is gone
         run: test ! -e .github/workflows/template-rename.yml
 
-      # Nothing outside the script itself may still name the template.
       - name: No template names left
         run: "! git grep -nI -e 'Agent App' -e 'agent-app' -e 'agent-starter' -- ':!scripts/init-app'"
 

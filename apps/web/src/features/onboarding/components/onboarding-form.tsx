@@ -11,12 +11,11 @@ import type { ProfileFormValues } from '@/lib/profile/profile.types'
 import type { OnboardingFormProps } from '../onboarding.types'
 import { ProfileFields } from './profile-fields'
 
-// The form is built from PROFILE_FIELDS, the same list the server checks answers against.
 export function OnboardingForm({ onSaved, onAlreadyOnboarded }: OnboardingFormProps) {
   const [formError, setFormError] = useState<string | null>(null)
   const form = useForm<ProfileFormValues>({ defaultValues: emptyProfileForm(PROFILE_FIELDS) })
 
-  // Each chosen file, uploaded before the profile is saved. null when any upload was refused.
+  // null when any upload was refused.
   async function uploadFiles(files: Record<string, File>): Promise<Record<string, UploadedFileRef> | null> {
     const entries = Object.entries(files)
     const results = await Promise.allSettled(entries.map(([, file]) => uploadProfileFile(file)))

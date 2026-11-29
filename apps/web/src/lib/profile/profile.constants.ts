@@ -4,7 +4,6 @@ export const PROFILE_FILE_MAX_MB = PROFILE_FILE_LIMITS.maxBytes / BYTES_PER_MB
 
 const typeNames = PROFILE_FILE_LIMITS.mimeTypes.map((mimeType) => FILE_EXTENSIONS[mimeType].toUpperCase())
 
-// "PDF, PNG or JPG"
 export const PROFILE_FILE_TYPES_LABEL =
   typeNames.length > 1 ? `${typeNames.slice(0, -1).join(', ')} or ${typeNames.at(-1)}` : typeNames.join('')
 

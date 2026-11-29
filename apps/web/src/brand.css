@@ -1,10 +1,4 @@
-/*
- * The brand: the colours, typeface and mark that make this app look like
- * itself. Everything else in index.css is neutral and reads from these, so a
- * re-skin edits this file alone. The mark is drawn in
- * components/brand/mark.tsx and, for the browser tab, public/favicon.svg,
- * whose fill follows --brand-primary.
- */
+/* The brand's colours and typeface. index.css reads from these. */
 
 /* Ezenwa Grotesk, OFL. The licence sits beside the files in src/assets/fonts. */
 @font-face {

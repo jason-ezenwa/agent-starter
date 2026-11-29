@@ -6,7 +6,6 @@ import {
 import { Transform } from 'class-transformer';
 import { IsObject, ValidateBy } from 'class-validator';
 
-// The answers, trimmed and checked against PROFILE_FIELDS.
 function IsProfileAnswers(): PropertyDecorator {
   return ValidateBy({
     name: 'isProfileAnswers',

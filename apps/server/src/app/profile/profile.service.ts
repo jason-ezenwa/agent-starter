@@ -11,11 +11,8 @@ import type { StoredFile } from '../storage/storage.types';
 import type { CreateProfileDto } from './dto/create-profile.dto';
 import { ProfileGateService } from './profile-gate.service';
 import { Profile, ProfileDocument } from './profile.schema';
-import {
-  PROFILE_FILE_FIELDS,
-  uploadsIn,
-  withCommittedFiles,
-} from './profile.utils';
+import { PROFILE_FILE_FIELDS } from './profile.constants';
+import { uploadsIn, withCommittedFiles } from './profile.utils';
 
 @Injectable()
 export class ProfileService {
@@ -32,7 +29,7 @@ export class ProfileService {
     return this.profileModel.findOne({ user: new Types.ObjectId(userId) });
   }
 
-  // Finishes onboarding: a profile only ever exists with its files.
+  // Finishes onboarding.
   async create(
     userId: string,
     dto: CreateProfileDto,

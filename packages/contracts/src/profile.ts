@@ -11,12 +11,10 @@ export type ProfileFieldOption = { value: string; label: string };
 type BaseField = {
   key: string;
   label: string;
-  // Shown under the label.
   hint?: string;
   required: boolean;
 };
 
-// Every file question uploads under this purpose, which sets its types and size.
 export const PROFILE_FILE_PURPOSE = "profile-file";
 
 export const PROFILE_FILE_LIMITS = UPLOAD_PURPOSES[PROFILE_FILE_PURPOSE];
@@ -33,7 +31,6 @@ export type ProfileFieldDefinition =
       options: readonly ProfileFieldOption[];
       maxItems: number;
     })
-  // Uploaded before the profile is saved, and kept once it is.
   | (BaseField & { kind: "file" });
 
 export type ProfileFieldKind = ProfileFieldDefinition["kind"];
@@ -75,7 +72,6 @@ export const PROFILE_FIELDS = [
   },
 ] as const satisfies readonly ProfileFieldDefinition[];
 
-// A saved file answer, as the user sees it.
 export type ProfileFileAnswer = {
   originalName: string;
   mimeType: UploadMimeType;
@@ -120,7 +116,6 @@ function valueSchema(field: ProfileFieldDefinition): z.ZodType {
   }
 }
 
-// The answers a list of fields accepts: every required field, nothing else.
 export function profileAnswersSchemaFor(
   fields: readonly ProfileFieldDefinition[],
 ) {

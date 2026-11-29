@@ -8,8 +8,7 @@ export class Profile {
   @Prop({ required: true, type: Types.ObjectId, ref: 'User' })
   user: Types.ObjectId;
 
-  // Keyed by PROFILE_FIELDS, validated against them before saving. A file
-  // answer is its committed file.
+  // Keyed by PROFILE_FIELDS; a file answer is its committed file.
   @Prop({ required: true, type: MongooseSchema.Types.Mixed })
   answers: StoredProfileAnswers;
 

@@ -6,9 +6,8 @@ import {
   type UploadMimeType,
 } from '@agent-app/contracts'
 import { PROFILE_FORM_ERRORS, UNKNOWN_FILE_TYPES, WHOLE_NUMBER } from './profile.constants'
-import type { ProfileFormErrors, ProfileFormValue, ProfileFormValues } from './profile.types'
+import type { ParsedProfileForm, ProfileFormErrors, ProfileFormValue, ProfileFormValues } from './profile.types'
 
-// An empty form: a list for each multi-select, no file for a file, text for the rest.
 export function emptyProfileForm(fields: readonly ProfileFieldDefinition[]): ProfileFormValues {
   return Object.fromEntries(
     fields.map((field) => [field.key, field.kind === 'multi-select' ? [] : field.kind === 'file' ? null : '']),
@@ -70,11 +69,6 @@ function withMimeType(file: File): File {
   return file.type === mimeType ? file : new File([file], file.name, { type: mimeType })
 }
 
-export type ParsedProfileForm =
-  | { ok: true; answers: ProfileAnswerInputs; files: Record<string, File> }
-  | { ok: false; errors: ProfileFormErrors }
-
-// The answers the server takes, plus the files to upload first, or each field's error.
 // Empty optional answers are left out.
 export function parseProfileForm(fields: readonly ProfileFieldDefinition[], values: ProfileFormValues): ParsedProfileForm {
   const errors: ProfileFormErrors = {}

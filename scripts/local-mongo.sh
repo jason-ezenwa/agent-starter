@@ -1,14 +1,8 @@
 #!/bin/bash
 set -e
 
-# Runs a MongoDB for this checkout alone: a single-node replica set (Better
-# Auth writes inside transactions, which need one) with its data in
-# .mongo-data, on a port away from any MongoDB already on 27017.
-#
-#   scripts/local-mongo.sh start   # then use the MONGODB_URI it prints
-#   scripts/local-mongo.sh stop
-#
-# Needs mongod and mongosh on the PATH (on macOS: brew install mongodb-community).
+# A single-node replica set for this checkout (Better Auth needs transactions),
+# on a port away from any MongoDB on 27017. Needs mongod and mongosh.
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DATA_DIR="$REPO_ROOT/.mongo-data"

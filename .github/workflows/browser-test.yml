@@ -1,7 +1,5 @@
 name: Browser test
 
-# Sign-up to an agent reply in a real browser, against the whole stack built and
-# started by apps/e2e. Anthropic and Resend are faked, so no keys are needed.
 on:
   pull_request:
   push:

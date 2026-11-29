@@ -1,12 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
-import { AGENT_REPLY, NOTE, OUTBOX_DIR } from '../stack.constants.mjs'
+import { AGENT_REPLY, NOTE, OUTBOX_DIR } from '../e2e.constants.mjs'
 
 const EMAIL = 'ada@example.com'
 const PASSWORD = 'correct-horse-battery'
 
-// The link in the newest email sent to `to`, as the fake Resend saved it.
 async function emailedLink(to: string): Promise<string> {
   let link: string | undefined
 

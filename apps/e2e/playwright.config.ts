@@ -1,7 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
-import { WEB_URL } from './stack.constants.mjs'
+import { WEB_URL } from './e2e.constants.mjs'
 
-// One browser against the whole stack, built and started by start-stack.mjs.
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,

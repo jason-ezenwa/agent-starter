@@ -1,18 +1,18 @@
-// Builds and starts the whole stack for the browser tests: an in-memory MongoDB
-// replica set with the migrations applied, the API with Anthropic and Resend
-// faked at the network layer, and the built web app. Playwright runs it as its
-// web server and stops it when the tests end.
 import { spawn, spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { rmSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import { MongoMemoryReplSet } from 'mongodb-memory-server'
-import { API_PORT, API_URL, OUTBOX_DIR, WEB_PORT, WEB_URL } from './stack.constants.mjs'
-
-const SERVER_DIR = fileURLToPath(new URL('../server/', import.meta.url))
-const WEB_DIR = fileURLToPath(new URL('../web/', import.meta.url))
-const WEB_OUT_DIR = fileURLToPath(new URL('./.web-dist/', import.meta.url))
-const FAKE_APIS = fileURLToPath(new URL('./fake-apis.mjs', import.meta.url))
+import {
+  API_PORT,
+  API_URL,
+  FAKE_APIS,
+  OUTBOX_DIR,
+  SERVER_DIR,
+  WEB_DIR,
+  WEB_OUT_DIR,
+  WEB_PORT,
+  WEB_URL,
+} from './e2e.constants.mjs'
 
 const children = []
 
@@ -39,7 +39,6 @@ async function waitFor(url, timeoutMs = 60_000) {
     try {
       if ((await fetch(url)).ok) return
     } catch {
-      // Not listening yet.
     }
     await new Promise((resolve) => setTimeout(resolve, 250))
   }
@@ -64,14 +63,12 @@ rmSync(OUTBOX_DIR, { recursive: true, force: true })
 
 mongo = await MongoMemoryReplSet.create({ replSet: { count: 1 } })
 
-// No real keys: the fakes answer every call that would use them.
 const serverEnv = {
   ...process.env,
   MONGODB_URI: mongo.getUri(),
   PORT: String(API_PORT),
   APP_ENV: 'local',
   BETTER_AUTH_URL: API_URL,
-  // A fresh secret each run: sessions only need to outlive the tests.
   BETTER_AUTH_SECRET: randomBytes(32).toString('base64'),
   FRONTEND_URL: WEB_URL,
   APP_ANTHROPIC_API_KEY: 'e2e-anthropic-key',

@@ -8,7 +8,10 @@ import {
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
-import { type ProfileResponse, type UploadedFileRef } from '@agent-app/contracts';
+import {
+  type ProfileResponse,
+  type UploadedFileRef,
+} from '@agent-app/contracts';
 import type { SessionUser } from '../common/common.types';
 import { CurrentUser } from '../common/current-user.decorator';
 import { UploadFileDto } from '../storage/dto/upload-file.dto';

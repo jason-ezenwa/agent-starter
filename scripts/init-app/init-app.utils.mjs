@@ -1,10 +1,4 @@
-// Pure helpers for `pnpm init-app`: checking the answers, deriving the brand's
-// colour shades, and rewriting the files that hold the app's identity.
-
-const HEX = /^#[0-9a-f]{6}$/i;
-const SLUG = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
-// Characters that would break the TypeScript strings, the HTML title or the email header.
-const UNSAFE_TEXT = /["'`$\\<>]/;
+import { HEX, SLUG, UNSAFE_TEXT } from "./init-app.constants.mjs";
 
 export function slugify(name) {
   return name
@@ -21,8 +15,6 @@ function textProblem(label, value) {
   return null;
 }
 
-// The answers the script was given, checked and with the slug filled in. Returns
-// the problems instead when any answer can't be used.
 export function resolveOptions(raw) {
   const problems = [];
   const name = raw.name?.trim();
@@ -90,12 +82,10 @@ export function contrast(a, b) {
   return (light + 0.05) / (dark + 0.05);
 }
 
-// Text that reads on `hex`: white when white has enough contrast, else near black.
 export function onColour(hex) {
   return contrast(hex, "#ffffff") >= 4.5 ? "#ffffff" : "#1c1917";
 }
 
-// The six brand.css values from the two colours a person picks.
 export function brandShades({ primary, secondary }) {
   const shades = {};
 
@@ -119,7 +109,6 @@ function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// The app's current name, slug and root package name, read from the files that hold them.
 export function readIdentity(appConfig, rootPackageJson) {
   const name = appConfig.match(/^ {2}name: "([^"]+)",$/m)?.[1];
   const slug = appConfig.match(/^ {2}slug: "([^"]+)",$/m)?.[1];
@@ -128,9 +117,7 @@ export function readIdentity(appConfig, rootPackageJson) {
   return { name, slug, packageName };
 }
 
-// Every file that names the app: the display name, the slug (database, bucket,
-// storage keys, package scope) and the root package name. One pass, so a new
-// name that contains an old one isn't renamed twice.
+// One pass, so a new name that contains an old one isn't renamed twice.
 export function renameText(text, current, options) {
   const replacements = new Map([
     [current.name, options.name],
@@ -142,7 +129,6 @@ export function renameText(text, current, options) {
   return text.replace(pattern, (match) => replacements.get(match));
 }
 
-// The fields of app-config.ts that only the person can choose.
 export function rewriteAppConfig(text, options) {
   let next = text;
   if (options.agent) next = next.replace(/^( {4}name: ")[^"]*(",)$/m, `$1${options.agent}$2`);
@@ -158,7 +144,7 @@ export function rewriteBrandCss(text, shades) {
   );
 }
 
-// The tab icon's light-mode fill follows the primary colour.
+// Only the light-mode fill.
 export function rewriteFavicon(svg, primary) {
   return primary ? svg.replace(/(path\{fill:)#[0-9a-fA-F]{6}\}/, `$1${primary}}`) : svg;
 }

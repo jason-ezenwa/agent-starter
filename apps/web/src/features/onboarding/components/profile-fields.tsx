@@ -10,7 +10,6 @@ import { PROFILE_FILE_ACCEPT, PROFILE_FILE_MAX_MB, PROFILE_FILE_TYPES_LABEL } fr
 import type { ProfileFormValues } from '@/lib/profile/profile.types'
 import type { FormRowProps } from '../onboarding.types'
 
-// A question: its label on the left (above on phones), the control and its error on the right.
 function FormRow({ label, labelId, htmlFor, hint, error, children }: FormRowProps) {
   const LabelTag = htmlFor ? 'label' : 'span'
 
@@ -34,7 +33,6 @@ function errorProps(labelId: string, error: string | undefined) {
   return { 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? `${labelId}-error` : undefined }
 }
 
-// One question's control, picked by its kind.
 function ProfileField({ field }: { field: ProfileFieldDefinition }) {
   const { control } = useFormContext<ProfileFormValues>()
   const inputId = `profile-${field.key}`
@@ -121,7 +119,6 @@ function ProfileField({ field }: { field: ProfileFieldDefinition }) {
   )
 }
 
-// Every question in PROFILE_FIELDS, in order.
 export function ProfileFields({ fields }: { fields: readonly ProfileFieldDefinition[] }) {
   return fields.map((field) => <ProfileField key={field.key} field={field} />)
 }

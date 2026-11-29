@@ -19,7 +19,6 @@ export const profileQueryOptions = queryOptions({
   staleTime: 0,
 })
 
-// A file for the profile, uploaded before the profile is saved.
 export function uploadProfileFile(file: File): Promise<UploadedFileRef> {
   const body = new FormData()
   body.append('purpose', PROFILE_FILE_PURPOSE)

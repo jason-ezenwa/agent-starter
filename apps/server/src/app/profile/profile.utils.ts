@@ -1,19 +1,16 @@
 import {
-  isFileField,
-  PROFILE_FIELDS,
   type ProfileAnswerInputs,
   type ProfileAnswers,
   type ProfileResponse,
   type UploadedFileRef,
 } from '@agent-app/contracts';
 import type { StoredFile } from '../storage/storage.types';
+import { PROFILE_FILE_FIELDS } from './profile.constants';
 import type { ProfileDocument } from './profile.schema';
 import type {
   StoredProfileAnswers,
   StoredProfileAnswerValue,
 } from './profile.types';
-
-export const PROFILE_FILE_FIELDS = PROFILE_FIELDS.filter(isFileField);
 
 // Only a file question's answer is an object.
 function isObject<T>(
@@ -22,7 +19,6 @@ function isObject<T>(
   return typeof value === 'object' && !Array.isArray(value);
 }
 
-// The committed files a profile holds, by question key.
 export function filesIn(answers: StoredProfileAnswers): [string, StoredFile][] {
   return PROFILE_FILE_FIELDS.flatMap((field) => {
     const file = answers[field.key];
@@ -30,7 +26,6 @@ export function filesIn(answers: StoredProfileAnswers): [string, StoredFile][] {
   });
 }
 
-// The uploads a validated set of answers names, by question key.
 export function uploadsIn(
   answers: ProfileAnswerInputs,
 ): [string, UploadedFileRef][] {
@@ -40,7 +35,6 @@ export function uploadsIn(
   });
 }
 
-// The answers to save: each upload swapped for its committed file.
 export function withCommittedFiles(
   answers: ProfileAnswerInputs,
   files: [string, StoredFile][],
@@ -58,7 +52,7 @@ export function withCommittedFiles(
   );
 }
 
-// File answers without their storage paths, which stay on the server.
+// Storage paths stay on the server.
 export function toPublicAnswers(answers: StoredProfileAnswers): ProfileAnswers {
   const files = filesIn(answers).map(
     ([key, { originalName, mimeType, size }]) => [
