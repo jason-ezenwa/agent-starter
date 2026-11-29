@@ -6,7 +6,7 @@
 //     [--tagline "..."] [--email hello@acme.com] [--primary #2f5d8a] [--secondary #7a4b8c]
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import {
@@ -23,6 +23,8 @@ const ROOT = resolve(import.meta.dirname, "../..");
 const APP_CONFIG = "packages/contracts/src/app-config.ts";
 const BRAND_CSS = "apps/web/src/brand.css";
 const FAVICON = "apps/web/public/favicon.svg";
+// CI that only the template needs: it checks this script on every pull request.
+const TEMPLATE_ONLY = [".github/workflows/template-rename.yml"];
 // The script itself and the licence keep their words.
 const UNTOUCHED = [/^scripts\/init-app\//, /^LICENSE$/];
 
@@ -67,7 +69,7 @@ const current = readIdentity(read(APP_CONFIG), read("package.json"));
 
 const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" })
   .split("\0")
-  .filter((path) => path && !UNTOUCHED.some((pattern) => pattern.test(path)));
+  .filter((path) => path && !UNTOUCHED.some((pattern) => pattern.test(path)) && !TEMPLATE_ONLY.includes(path));
 
 const changed = [];
 
@@ -95,5 +97,9 @@ for (const path of tracked) {
   }
 }
 
+const removed = TEMPLATE_ONLY.filter((path) => existsSync(join(ROOT, path)));
+for (const path of removed) rmSync(join(ROOT, path));
+
 console.log(`Renamed ${current.name} (${current.slug}) to ${options.name} (${options.slug}) in ${changed.length} files.`);
+if (removed.length > 0) console.log(`Removed the template-only ${removed.join(", ")}.`);
 console.log("Next: run `pnpm install` so the workspace links pick up the new package scope.");

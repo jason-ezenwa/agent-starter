@@ -27,7 +27,7 @@ pnpm init-app --name "Acme Helper" --agent Ada --tagline "Help when you need it"
 ```
 
 Only `--name` is required; `pnpm init-app --help` lists the rest. It can run
-again later. The rest is by hand:
+again later. It also deletes the template-only rename check workflow. The rest is by hand:
 
 - **App config**: `packages/contracts/src/app-config.ts` holds the app's name,
   slug, tagline, agent name and persona, email sender and sidebar nav.
@@ -91,8 +91,10 @@ cover, next to that module's fixtures.
 | `apps/web` | `__integration__/*.integration.test.tsx` | jsdom and the real route tree, with the API mocked by MSW |
 | `apps/e2e` | `tests/*.spec.ts` | Chromium against the built web app and API on an in-memory MongoDB, with Anthropic and Resend faked at the network layer (`fake-apis.mjs`), so no keys are needed |
 
-CI's Template CI workflow runs the browser test, then renames the app with
-`pnpm init-app` and runs every check again on the renamed copy.
+CI runs the browser test in `browser-test.yml`. The template's own
+`template-rename.yml` renames the app with `pnpm init-app` and runs every check
+again on the renamed copy; `pnpm init-app` deletes that workflow, so your app
+keeps only its build, lint, test and deploy workflows.
 
 The shared harness:
 
