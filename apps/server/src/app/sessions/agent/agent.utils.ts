@@ -1,4 +1,5 @@
 import { PROFILE_FIELDS } from '@agent-app/contracts';
+import type { ProviderMetadata } from 'ai';
 import type { ProfileDocument } from '../../profile/profile.schema';
 import { filesIn } from '../../profile/profile.utils';
 
@@ -19,4 +20,26 @@ export function profileSystemMessage(profile: ProfileDocument): string {
   );
 
   return `<profile>\n${JSON.stringify(answers)}\n</profile>`;
+}
+
+// The thinking blocks Anthropic left out of a request because they were bound
+// to an earlier prompt, tool list or history, and why.
+export function droppedThinking(metadata: ProviderMetadata | undefined): {
+  blocks: number;
+  reasons: string[];
+} {
+  const transformations = metadata?.anthropic?.inputTransformations;
+  if (!Array.isArray(transformations)) return { blocks: 0, reasons: [] };
+
+  const reasons = transformations.flatMap((entry) =>
+    typeof entry === 'object' &&
+    entry !== null &&
+    !Array.isArray(entry) &&
+    entry.type === 'thinking_dropped' &&
+    typeof entry.reason === 'string'
+      ? [entry.reason]
+      : [],
+  );
+
+  return { blocks: reasons.length, reasons: [...new Set(reasons)] };
 }
