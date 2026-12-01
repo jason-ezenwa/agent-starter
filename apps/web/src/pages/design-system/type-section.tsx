@@ -2,7 +2,7 @@ import { APP_CONFIG } from '@agent-app/contracts'
 import { Section, Specimen } from './section.tsx'
 
 const roles = [
-  { role: 'text-hero', spec: '42 / 44 → 60 from md → 76 from xl · 600 · -4% · landing page only', sample: `${APP_CONFIG.tagline}.` },
+  { role: 'text-hero', spec: '34 / 36 · -3% → 60 from md → 76 from xl · 600 · -4% · landing page only', sample: `${APP_CONFIG.tagline}.` },
   { role: 'text-lede', spec: '16 / 24 → 18 / 28 from md · landing page', sample: 'An agent that works through it with you.' },
   { role: 'text-section', spec: '22 / 28 → 24 / 30 from md · 600 · -2% · landing page', sample: 'Start your first session.' },
   { role: 'text-title', spec: '26 / 32 · 600 · -2% · single-action screens', sample: 'New session' },
