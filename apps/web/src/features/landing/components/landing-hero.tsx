@@ -17,7 +17,7 @@ export function LandingHero() {
         <p className="max-w-125 text-lede text-muted-foreground">
           {APP_CONFIG.agent.name} works through it with you, and keeps what matters beside the chat.
         </p>
-        <div className="flex flex-col gap-2 md:flex-row md:gap-2.5">
+        <div className="flex flex-row flex-wrap gap-2 md:gap-2.5">
           <Button asChild variant="primary" size="xl">
             <Link to={PATHS.signUp}>Get started</Link>
           </Button>
