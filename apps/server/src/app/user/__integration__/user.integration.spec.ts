@@ -24,6 +24,7 @@ describe('User (integration)', () => {
       const req = request(app.getHttpServer())
         .get('/api/users/me')
         .set('Origin', TEST_ORIGIN);
+
       if (cookie) req.set('Cookie', cookie);
 
       return req;
@@ -38,6 +39,7 @@ describe('User (integration)', () => {
       const response = await getMe(cookie);
 
       expect(response.status).toBe(200);
+
       expect(response.body).toEqual({
         id: userId,
         name: 'Ada Obi',

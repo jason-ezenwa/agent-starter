@@ -6,6 +6,7 @@ require('ts-node').register({
   transpileOnly: true,
   project: path.join(__dirname, 'tsconfig.migrate-mongo.json'),
 });
+
 require('dotenv').config();
 
 const { DATABASE_NAME, getMongoUri } = require('./src/lib/database');

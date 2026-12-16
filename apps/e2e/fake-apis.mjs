@@ -40,6 +40,7 @@ mkdirSync(OUTBOX_DIR, { recursive: true })
 const server = setupServer(
   http.post('https://api.anthropic.com/v1/messages', async ({ request }) => {
     const body = await request.json()
+
     return hasToolResult(body)
       ? stream({ type: 'text', text: AGENT_REPLY }, 'end_turn')
       : stream({ type: 'tool_use', id: 'toolu_e2e', name: 'save_note', input: NOTE }, 'tool_use')

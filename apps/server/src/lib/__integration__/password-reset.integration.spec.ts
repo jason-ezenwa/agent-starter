@@ -52,9 +52,11 @@ describe('Password reset (integration)', () => {
   // Follows the emailed link and returns the token the reset page receives.
   const tokenFromEmail = async () => {
     const link = await vi.waitFor(() => fakeResend.linkSentTo(EMAIL));
+
     const opened = await request(app.getHttpServer()).get(
       `${link.pathname}${link.search}`,
     );
+
     const landing = new URL(opened.get('Location') ?? '');
     return { link, opened, landing, token: landing.searchParams.get('token') };
   };
@@ -67,10 +69,12 @@ describe('Password reset (integration)', () => {
 
     expect(response.status).toBe(200);
     expect(link.searchParams.get('callbackURL')).toBe(RESET_PAGE_URL);
+
     expect(fakeResend.sent.at(-1)).toMatchObject({
       to: [EMAIL],
       subject: `Reset your ${APP_CONFIG.name} password`,
     });
+
     expect(fakeResend.sent.at(-1)?.text).toMatch(/^Hi Ada,/);
     expect(opened.status).toBe(302);
     expect(`${landing.origin}${landing.pathname}`).toBe(RESET_PAGE_URL);
@@ -94,6 +98,7 @@ describe('Password reset (integration)', () => {
     const oldSession = await request(app.getHttpServer())
       .get('/api/auth/get-session')
       .set('Cookie', cookie);
+
     expect(oldSession.body).toBeNull();
   });
 
@@ -104,6 +109,7 @@ describe('Password reset (integration)', () => {
       name: 'Someone Else',
       password: TEST_PASSWORD,
     });
+
     await vi.waitFor(() => fakeResend.linkSentTo(EMAIL));
     fakeResend.reset();
 

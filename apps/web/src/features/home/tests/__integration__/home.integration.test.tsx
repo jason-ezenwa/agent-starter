@@ -33,12 +33,14 @@ describe('Home (integration)', () => {
 
   it('signs out and returns to sign-in', async () => {
     signInAs()
+
     server.use(
       http.post(apiUrl('/api/auth/sign-out'), () => {
         server.use(http.get(apiUrl('/api/auth/get-session'), () => HttpResponse.json(null)))
         return HttpResponse.json({ success: true })
       }),
     )
+
     const router = renderRoute('/home')
 
     await userEvent.click(await screen.findByRole('button', { name: 'Account' }))
@@ -65,6 +67,7 @@ describe('Home (integration)', () => {
     renderRoute('/home')
 
     const nav = within(await screen.findByRole('navigation', { name: 'Main' }))
+
     for (const item of NAV_ITEMS) {
       expect(nav.getByRole('link', { name: item.label })).toHaveAttribute('href', item.path)
     }

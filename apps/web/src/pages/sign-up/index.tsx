@@ -53,6 +53,7 @@ export function SignUpPage() {
         kind: 'error',
         message: SIGN_UP_ERRORS[error.status] ?? 'We could not create your account. Try again.',
       })
+
       return
     }
 

@@ -145,6 +145,7 @@ describe('Profile (integration)', () => {
       expect(created.status).toBe(201);
 
       const file = { originalName: 'Brief.pdf', mimeType: PDF, size: 64 };
+
       expect(created.body.answers).toEqual({
         ...answers,
         'reference-file': file,
@@ -227,6 +228,7 @@ describe('Profile (integration)', () => {
       ]);
 
       expect(responses.map((r) => r.status).sort()).toEqual([201, 409]);
+
       expect(
         await getTestDatabase().collection('profiles').countDocuments(),
       ).toBe(1);

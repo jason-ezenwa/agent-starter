@@ -42,6 +42,7 @@ export async function signUp(
     .expect(200);
 
   const cookie = signedIn.get('Set-Cookie');
+
   if (!cookie) {
     throw new Error('Sign-in did not set a session cookie');
   }

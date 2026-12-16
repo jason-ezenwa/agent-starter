@@ -40,6 +40,7 @@ async function runMigrations(mongoUri: string): Promise<void> {
   });
 
   const { db, client } = await database.connect();
+
   try {
     await up(db, client);
   } finally {

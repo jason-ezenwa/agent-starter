@@ -61,6 +61,7 @@ function closeAfter(
           failure === 'declined-and-kept'
             ? 'first-message-declined'
             : 'reply-declined';
+
         controller.enqueue({ type: 'error', errorText });
       } else if (failure === 'empty-reply') {
         controller.enqueue({ type: 'error', errorText: REPLY_FAILED_TEXT });

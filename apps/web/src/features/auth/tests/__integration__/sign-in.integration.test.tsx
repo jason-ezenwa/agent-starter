@@ -16,6 +16,7 @@ async function fillAndSubmit(email: string, password: string) {
 describe('Sign in (integration)', () => {
   it('signs in and lands on home with the account loaded', async () => {
     let body: unknown
+
     server.use(
       http.post(apiUrl('/api/auth/sign-in/email'), async ({ request }) => {
         body = await request.json()
@@ -23,6 +24,7 @@ describe('Sign in (integration)', () => {
         return HttpResponse.json({ redirect: false, token: 'token-1', user: TEST_USER })
       }),
     )
+
     const router = renderRoute('/sign-in')
 
     await fillAndSubmit('Ada@Example.com', 'correct-horse')
@@ -38,14 +40,17 @@ describe('Sign in (integration)', () => {
         HttpResponse.json({ code: 'EMAIL_NOT_VERIFIED', message: 'Email not verified' }, { status: 403 }),
       ),
     )
+
     const router = renderRoute('/sign-in')
 
     await fillAndSubmit('ada@example.com', 'correct-horse')
 
     expect(await screen.findByRole('heading', { name: 'Check your email' })).toBeInTheDocument()
+
     expect(
       screen.getByText('Verify ada@example.com before you sign in. Open the link we emailed you, or send a new one.'),
     ).toBeInTheDocument()
+
     expect(router.state.location.pathname).toBe('/verify-email')
   })
 
@@ -67,6 +72,7 @@ describe('Sign in (integration)', () => {
         ),
       ),
     )
+
     const router = renderRoute('/sign-in')
 
     await fillAndSubmit('ada@example.com', 'wrong-password')

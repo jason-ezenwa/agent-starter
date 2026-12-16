@@ -35,6 +35,7 @@ export function ForgotPasswordPage() {
       setFormError(
         error.status === TOO_MANY_REQUESTS_STATUS ? RATE_LIMITED_MESSAGE : 'We could not send the link. Try again.',
       )
+
       return
     }
 

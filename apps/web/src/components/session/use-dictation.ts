@@ -7,10 +7,12 @@ import type { DictationState, SpeechRecognitionConstructor, SpeechRecognitionLik
 // The browser's own speech recognition, free to use. Firefox has none, so dictation is unsupported there.
 function getSpeechRecognition(): SpeechRecognitionConstructor | undefined {
   if (typeof window === 'undefined') return undefined
+
   const speechWindow = window as typeof window & {
     SpeechRecognition?: SpeechRecognitionConstructor
     webkitSpeechRecognition?: SpeechRecognitionConstructor
   }
+
   return speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition
 }
 
@@ -41,10 +43,12 @@ export function useDictation(onHeard: (heard: string) => void): DictationState {
     recognition.onresult = (event) => {
       if (isCurrent()) onHeard(readTranscript(event.results))
     }
+
     recognition.onerror = (event) => {
       const message = DICTATION_ERROR_MESSAGES[event.error]
       if (isCurrent() && message) toast.error(message)
     }
+
     recognition.onend = () => {
       if (!isCurrent()) return
       recognitionRef.current = null
@@ -53,6 +57,7 @@ export function useDictation(onHeard: (heard: string) => void): DictationState {
 
     recognitionRef.current = recognition
     setListening(true)
+
     try {
       recognition.start()
     } catch {

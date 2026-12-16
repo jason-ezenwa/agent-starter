@@ -41,9 +41,11 @@ describe('getClientIp', () => {
 
     it('groups IPv6 addresses by /64', () => {
       const a = getClientIp(reqWith({ [EDGE_HEADER]: '2001:db8:abcd:12::1' }));
+
       const b = getClientIp(
         reqWith({ [EDGE_HEADER]: '2001:DB8:ABCD:12:ffff:eeee:dddd:cccc' }),
       );
+
       const otherPrefix = getClientIp(
         reqWith({ [EDGE_HEADER]: '2001:db8:abcd:13::1' }),
       );
@@ -95,10 +97,12 @@ describe('getClientIp', () => {
 describe('resolveClientIp', () => {
   it('overwrites a caller-supplied resolved header', () => {
     vi.stubEnv('TRUSTED_CLIENT_IP_HEADER', EDGE_HEADER);
+
     const req = reqWith({
       [EDGE_HEADER]: '102.88.168.221',
       [RESOLVED_CLIENT_IP_HEADER]: '203.0.113.7',
     });
+
     const next = vi.fn();
 
     resolveClientIp(req as unknown as Request, {} as Response, next);

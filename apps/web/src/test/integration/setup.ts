@@ -30,6 +30,7 @@ afterEach(() => {
   resetViewport()
 
   const requests = unhandledRequests.splice(0)
+
   if (requests.length > 0) {
     throw new Error(
       `Requests with no MSW handler:\n${requests.join('\n')}\nAdd a handler in handlers.ts or with server.use(...).`,

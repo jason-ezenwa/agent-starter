@@ -505,6 +505,7 @@ describe('Sessions (integration)', () => {
         type: 'adaptive',
         block_binding: { prefix_mismatch_behavior: 'drop_block' },
       });
+
       expect(fakeAnthropicApi.betas[0]).toContain(
         'thinking-binding-controls-2026-08-01',
       );
@@ -769,22 +770,27 @@ describe('Sessions (integration)', () => {
       await turn(cookie, id);
 
       fakeAnthropicApi.reply(declined);
+
       const response = await turn(cookie, id, {
         message: { id: 'msg-declined', text: 'Something declined' },
       });
 
       expect(response.status).toBe(200);
       expect(response.text).toContain('"errorText":"reply-declined"');
+
       expect((await findMessages(id)).map(({ uiId }) => uiId)).not.toContain(
         'msg-declined',
       );
+
       expect(await findMessages(id)).toHaveLength(2);
+
       expect(await findSession(id)).toMatchObject({
         userMessageCount: 1,
         turnStartedAt: null,
       });
 
       fakeAnthropicApi.reply(textReply('Sure.'));
+
       const next = await turn(cookie, id, {
         message: { id: 'msg-next', text: 'Thanks' },
       });
@@ -818,6 +824,7 @@ describe('Sessions (integration)', () => {
 
       const [toolStep] = noteReplies();
       fakeAnthropicApi.reply(toolStep, declined);
+
       const response = await turn(cookie, id, {
         message: { id: 'msg-note', text: 'Save my plan' },
       });
@@ -826,6 +833,7 @@ describe('Sessions (integration)', () => {
       const messages = await findMessages(id);
       expect(messages.map(({ uiId }) => uiId)).toContain('msg-note');
       expect(messages).toHaveLength(4);
+
       expect(await findSession(id)).toMatchObject({
         userMessageCount: 2,
         turnStartedAt: null,

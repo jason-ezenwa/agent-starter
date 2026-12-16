@@ -9,12 +9,14 @@ export function useRedirectSignedIn() {
 
   useEffect(() => {
     let cancelled = false
+
     hasSession()
       .then((signedIn) => {
         if (signedIn && !cancelled) navigate(PATHS.home, { replace: true })
       })
       // Unreachable API: the visitor stays on the landing page.
       .catch(() => {})
+
     return () => {
       cancelled = true
     }

@@ -24,24 +24,29 @@ function run(command, args, options) {
 function start(command, args, options) {
   const child = spawn(command, args, { stdio: 'inherit', ...options })
   children.push(child)
+
   child.on('exit', (code) => {
     if (code !== null && code !== 0) {
       console.error(`${command} exited with ${code}`)
       void stop(1)
     }
   })
+
   return child
 }
 
 async function waitFor(url, timeoutMs = 60_000) {
   const deadline = Date.now() + timeoutMs
+
   while (Date.now() < deadline) {
     try {
       if ((await fetch(url)).ok) return
     } catch {
     }
+
     await new Promise((resolve) => setTimeout(resolve, 250))
   }
+
   throw new Error(`${url} did not come up`)
 }
 
@@ -83,6 +88,7 @@ const serverEnv = {
 
 run('pnpm', ['build'], { cwd: SERVER_DIR })
 run('pnpm', ['migrate:up'], { cwd: SERVER_DIR, env: serverEnv })
+
 run('pnpm', ['exec', 'vite', 'build', '--outDir', WEB_OUT_DIR, '--emptyOutDir'], {
   cwd: WEB_DIR,
   env: { ...process.env, VITE_API_URL: API_URL },

@@ -72,17 +72,21 @@ describe('Email verification (integration)', () => {
     const link = await waitForEmailTo(EMAIL);
     expect(link.pathname).toBe('/api/auth/verify-email');
     expect(fakeResend.sent).toHaveLength(1);
+
     expect(fakeResend.sent[0]).toMatchObject({
       from: 'Test App <noreply@app.test>',
       to: [EMAIL],
       subject: `Verify your ${APP_CONFIG.name} email`,
     });
+
     const [email] = fakeResend.sent;
     expect(email.text).toMatch(/^Hi Ada,/);
     expect(email.html).toContain('Hi Ada,');
+
     expect(email.text).toContain(
       `If you didn't sign up for ${APP_CONFIG.name}, ignore this.`,
     );
+
     expect(email.html).toContain(link.href.replaceAll('&', '&amp;'));
     expect((await findUser())?.emailVerified).toBe(false);
   });
@@ -141,9 +145,11 @@ describe('Email verification (integration)', () => {
     const response = await followLink(link);
 
     expect(response.status).toBe(302);
+
     expect(
       new URL(response.get('Location') ?? '').searchParams.get('error'),
     ).toBe('INVALID_TOKEN');
+
     expect((await findUser())?.emailVerified).toBe(false);
   });
 
