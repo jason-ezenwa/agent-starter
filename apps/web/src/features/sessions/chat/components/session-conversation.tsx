@@ -1,4 +1,3 @@
-import type { UIMessage } from 'ai'
 import { AgentMessage, AgentTurn, MessageMarkdown, UserMessage } from '@/components/session/message'
 import { OutputCardList } from '@/components/session/output-card'
 import { SessionThread, SessionThreadFollow } from '@/components/session/session-chat'
@@ -6,13 +5,13 @@ import { Button } from '@/components/ui/button'
 import { Callout, CalloutActions, CalloutContent, CalloutTitle } from '@/components/ui/callout'
 import { messageBlocks, messageText, replyIsThinking } from '../../session-parts'
 import { CHAT_ERRORS, RETRYABLE_CHAT_ERRORS } from '../chat.constants'
-import type { ChatErrorCode, DocumentCardProps } from '../chat.types'
+import type { AgentReplyProps, TurnErrorProps, SessionConversationProps } from '../chat.types'
 import { AgentSteps, AgentThinking } from './agent-steps'
 import { DocumentCard } from '../../documents/components/document-card'
 
 // Blocks in the order they were written: steps, the cards for what they saved, then text. While
 // the agent thinks with nothing else moving, a thinking line shows where its next words will land.
-function AgentReply({ message, live, activeDocumentId, onOpenDocument }: DocumentCardProps & { message: UIMessage; live: boolean }) {
+function AgentReply({ message, live, activeDocumentId, onOpenDocument }: AgentReplyProps) {
   return (
     <AgentTurn>
       {messageBlocks(message, live).map((block) => {
@@ -45,7 +44,7 @@ function AgentReply({ message, live, activeDocumentId, onOpenDocument }: Documen
 }
 
 // A turn that failed, was stopped or went unanswered, with a Retry where one helps.
-export function TurnError({ error, onRetry }: { error: ChatErrorCode; onRetry: () => void }) {
+export function TurnError({ error, onRetry }: TurnErrorProps) {
   return (
     <Callout tone={error === 'stopped' || error === 'unanswered' ? 'review' : 'danger'}>
       <CalloutContent>
@@ -71,13 +70,7 @@ export function SessionConversation({
   activeDocumentId,
   onOpenDocument,
   onRetry,
-}: DocumentCardProps & {
-  messages: UIMessage[]
-  // A reply is on its way, here or from a turn started elsewhere.
-  working: boolean
-  error: ChatErrorCode | null
-  onRetry: () => void
-}) {
+}: SessionConversationProps) {
   const waitingForReply = working && messages.at(-1)?.role !== 'assistant'
   const sentCount = messages.filter((message) => message.role === 'user').length
 

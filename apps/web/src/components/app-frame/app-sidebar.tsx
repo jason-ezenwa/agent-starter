@@ -10,9 +10,10 @@ import { AccountMenu } from './account-menu'
 import { NAV_ICON_COMPONENTS } from './app-frame.constants'
 import { NavItem } from './nav-item'
 import { SidebarToggle } from './sidebar-toggle'
+import type { AppSidebarProps } from './app-frame.types'
 
 // The sidebar on larger screens, and the menu sheet on phones. `inSheet`: shown as the phone menu, which has no hide button.
-export function AppSidebar({ inSheet = false }: { inSheet?: boolean }) {
+export function AppSidebar({ inSheet = false }: AppSidebarProps) {
   return (
     <div className="flex h-full flex-col gap-4.5 px-2.5 py-3.5">
       <div className="flex h-8 items-center justify-between pl-1.5">

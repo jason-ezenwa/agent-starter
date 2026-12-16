@@ -2,6 +2,7 @@ import { PROFILE_FIELDS } from '@agent-app/contracts';
 import type { ProviderMetadata } from 'ai';
 import type { ProfileDocument } from '../../profile/profile.schema';
 import { filesIn } from '../../profile/profile.utils';
+import type { DroppedThinking } from './agent.types';
 
 // The second system message: rebuilt every turn, so a profile edit applies on
 // the next turn. Each answer goes under its question; a file by its name.
@@ -24,10 +25,9 @@ export function profileSystemMessage(profile: ProfileDocument): string {
 
 // The thinking blocks Anthropic left out of a request because they were bound
 // to an earlier prompt, tool list or history, and why.
-export function droppedThinking(metadata: ProviderMetadata | undefined): {
-  blocks: number;
-  reasons: string[];
-} {
+export function droppedThinking(
+  metadata: ProviderMetadata | undefined,
+): DroppedThinking {
   const transformations = metadata?.anthropic?.inputTransformations;
   if (!Array.isArray(transformations)) return { blocks: 0, reasons: [] };
 

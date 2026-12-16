@@ -1,7 +1,7 @@
-import type { NoteDocumentResponse } from '@agent-app/contracts'
 import { AgentMessage, MessageMarkdown } from '@/components/session/message'
+import type { NoteViewProps } from '../documents.types'
 
-export function NoteView({ note }: { note: NoteDocumentResponse }) {
+export function NoteView({ note }: NoteViewProps) {
   return (
     <article aria-label={`Note: ${note.name}`} className="flex flex-col gap-4">
       <h2 className="text-doc-title">{note.name}</h2>

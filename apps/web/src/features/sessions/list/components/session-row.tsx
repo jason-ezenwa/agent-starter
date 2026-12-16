@@ -1,11 +1,11 @@
-import type { SessionSummary } from '@agent-app/contracts'
 import { Link } from 'react-router'
 import { sessionPath } from '@/lib/auth/auth.constants'
 import { formatShortDate } from '../../session-format'
 import { StatusBadge } from '../../components/status-badge'
+import type { SessionRowProps } from '../list.types'
 
 // One session in a list. Phones keep the status on the right and drop the date.
-export function SessionRow({ session }: { session: SessionSummary }) {
+export function SessionRow({ session }: SessionRowProps) {
   return (
     <li className="border-t border-border-soft">
       <Link

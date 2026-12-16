@@ -10,7 +10,7 @@ import {
   ComposerSubmit,
 } from '@/components/session/composer'
 import { PATHS } from '@/lib/auth/auth.constants'
-import type { SessionComposerState } from '../chat.types'
+import type { SessionComposerProps } from '../chat.types'
 
 // Stop replaces Send while a reply is written. Closed when archived or at the message limit, saying why.
 export function SessionComposer({
@@ -19,13 +19,7 @@ export function SessionComposer({
   draft,
   onSend,
   onStop,
-}: {
-  state: SessionComposerState
-  messageLimit: number
-  draft?: string
-  onSend: (text: string) => void
-  onStop: () => void
-}) {
+}: SessionComposerProps) {
   const status = state === 'archived' || state === 'limit' ? 'closed' : state
 
   return (

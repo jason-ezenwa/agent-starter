@@ -2,7 +2,6 @@ import type {
   CreateSessionRequest,
   CreateSessionResponse,
   DocumentKind,
-  DocumentResponse,
   SessionDetail,
   SessionPage,
   SessionSummary,
@@ -12,6 +11,7 @@ import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 import { apiFetch } from '@/lib/api/api-fetch'
 import { API_BASE_URL } from '@/lib/api/base-url'
 import { SESSION_QUERY_KEYS, TURN_POLL_INTERVAL_MS } from './sessions.constants'
+import type { DocumentOfKind } from './sessions.types'
 
 function sessionUrl(sessionId: string): string {
   return `/api/sessions/${encodeURIComponent(sessionId)}`
@@ -59,7 +59,7 @@ function documentUrl(sessionId: string, kind: DocumentKind, documentId: string):
 export function documentQueryOptions<Kind extends DocumentKind>(sessionId: string, kind: Kind, documentId: string) {
   return queryOptions({
     queryKey: SESSION_QUERY_KEYS.document(sessionId, kind, documentId),
-    queryFn: () => apiFetch<Extract<DocumentResponse, { kind: Kind }>>(documentUrl(sessionId, kind, documentId)),
+    queryFn: () => apiFetch<DocumentOfKind<Kind>>(documentUrl(sessionId, kind, documentId)),
     staleTime: Infinity,
   })
 }

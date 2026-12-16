@@ -5,9 +5,10 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useSetArchived } from '../hooks/use-sessions'
+import type { SessionMenuProps } from '../sessions.types'
 
 // The header's More menu. Archiving keeps everything and never gives back a monthly slot.
-export function SessionMenu({ sessionId, archived }: { sessionId: string; archived: boolean }) {
+export function SessionMenu({ sessionId, archived }: SessionMenuProps) {
   const setArchived = useSetArchived(sessionId)
 
   function toggle() {

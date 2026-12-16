@@ -1,8 +1,9 @@
 import { BirdIcon } from '@phosphor-icons/react/dist/csr/Bird'
 import { cn } from '@/lib/utils'
+import type { MarkProps } from './brand.types'
 
 // Placeholder mark: Phosphor's bird in its Fill weight, the strongest at 18px.
-export function Mark({ className }: { className?: string }) {
+export function Mark({ className }: MarkProps) {
   return (
     <BirdIcon
       weight="fill"

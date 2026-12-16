@@ -1,4 +1,3 @@
-import type { ProfileFieldDefinition } from '@agent-app/contracts'
 import { Controller, useFormContext } from 'react-hook-form'
 import { ChoiceChips } from '@/components/ui/choice-chips'
 import { FieldError } from '@/components/ui/field'
@@ -8,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import { PROFILE_FILE_ACCEPT, PROFILE_FILE_MAX_MB, PROFILE_FILE_TYPES_LABEL } from '@/lib/profile/profile.constants'
 import type { ProfileFormValues } from '@/lib/profile/profile.types'
-import type { FormRowProps } from '../onboarding.types'
+import type { FormRowProps, ProfileFieldProps, ProfileFieldsProps } from '../onboarding.types'
 
 function FormRow({ label, labelId, htmlFor, hint, error, children }: FormRowProps) {
   const LabelTag = htmlFor ? 'label' : 'span'
@@ -33,7 +32,7 @@ function errorProps(labelId: string, error: string | undefined) {
   return { 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? `${labelId}-error` : undefined }
 }
 
-function ProfileField({ field }: { field: ProfileFieldDefinition }) {
+function ProfileField({ field }: ProfileFieldProps) {
   const { control } = useFormContext<ProfileFormValues>()
   const inputId = `profile-${field.key}`
   const labelId = `${inputId}-label`
@@ -119,6 +118,6 @@ function ProfileField({ field }: { field: ProfileFieldDefinition }) {
   )
 }
 
-export function ProfileFields({ fields }: { fields: readonly ProfileFieldDefinition[] }) {
+export function ProfileFields({ fields }: ProfileFieldsProps) {
   return fields.map((field) => <ProfileField key={field.key} field={field} />)
 }

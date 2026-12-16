@@ -1,7 +1,7 @@
 import { CaretRightIcon } from '@phosphor-icons/react/dist/csr/CaretRight'
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
-import type { IconComponent } from './session.types'
+import type { OutputCardProps, OutputCardIconProps } from './session.types'
 
 // The cards one reply saved.
 function OutputCardList({ className, ...props }: ComponentProps<'div'>) {
@@ -14,7 +14,7 @@ function OutputCard({
   className,
   children,
   ...props
-}: Omit<ComponentProps<'button'>, 'type' | 'aria-pressed'> & { active: boolean }) {
+}: OutputCardProps) {
   return (
     <button
       type="button"
@@ -45,7 +45,7 @@ function OutputCardScore({ className, ...props }: ComponentProps<'span'>) {
 }
 
 // Leads the card with the output's icon.
-function OutputCardIcon({ icon: Icon, className }: { icon: IconComponent; className?: string }) {
+function OutputCardIcon({ icon: Icon, className }: OutputCardIconProps) {
   return (
     <span
       data-slot="output-card-icon"

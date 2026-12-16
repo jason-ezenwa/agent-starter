@@ -1,3 +1,5 @@
+import type { LanguageModelUsage } from 'ai';
+
 // A running turn: aborting it cancels the call to Claude; `done` settles
 // once the turn has released its lock.
 export type RunningTurn = {
@@ -14,3 +16,13 @@ export type TurnFailure =
   | 'declined-and-kept'
   | 'declined-and-withdrawn'
   | 'empty-reply';
+
+export type DroppedThinking = {
+  blocks: number;
+  reasons: string[];
+};
+
+export type TurnResult = {
+  totalUsage: PromiseLike<LanguageModelUsage>;
+  steps: PromiseLike<unknown[]>;
+};

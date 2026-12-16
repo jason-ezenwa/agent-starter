@@ -26,7 +26,12 @@ import type { TurnMessageDto } from './dto/run-turn.dto';
 import { Message, MessageDocument, MessageUsage } from './message.schema';
 import { AgentSession, AgentSessionDocument } from './session.schema';
 import { sessionError, turnRunningError } from './session-errors';
-import type { ClaimedLock, ClaimedTurn } from './sessions.types';
+import type {
+  ClaimedLock,
+  ClaimedTurn,
+  OwnerFilter,
+  SessionsPage,
+} from './sessions.types';
 import {
   monthlyPeriod,
   titleFromMessage,
@@ -90,10 +95,7 @@ export class SessionsService {
     return { items: sessions.map(toSessionSummary), nextCursor };
   }
 
-  async page(
-    userId: string,
-    query: ListSessionsDto,
-  ): Promise<{ sessions: AgentSessionDocument[]; nextCursor: string | null }> {
+  async page(userId: string, query: ListSessionsDto): Promise<SessionsPage> {
     const limit = query.limit ?? SESSION_LIMITS.sessionsPageSize;
 
     const sessions = await this.sessionModel
@@ -434,7 +436,7 @@ export class SessionsService {
     await new this.messageModel(message).save({ session: transaction });
   }
 
-  private ownedBy(userId: string): { user: Types.ObjectId } {
+  private ownedBy(userId: string): OwnerFilter {
     return { user: new Types.ObjectId(userId) };
   }
 

@@ -1,4 +1,6 @@
+import type { Types } from 'mongoose';
 import type { SessionContext } from '../common/common.types';
+import type { AgentSessionDocument } from './session.schema';
 import type { MESSAGE_ROLES } from './sessions.constants';
 
 export type MonthlyPeriod = {
@@ -17,3 +19,10 @@ export type ClaimedTurn = SessionContext & {
 export type ClaimedLock = Pick<ClaimedTurn, 'sessionId' | 'startedAt'>;
 
 export type MessageRole = (typeof MESSAGE_ROLES)[number];
+
+export type SessionsPage = {
+  sessions: AgentSessionDocument[];
+  nextCursor: string | null;
+};
+
+export type OwnerFilter = { user: Types.ObjectId };

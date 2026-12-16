@@ -1,4 +1,4 @@
-const WHITESPACE = /\s+/
+import { WHITESPACE } from './get-initials.constants'
 
 // Up to two letters: the first and second names, as the avatar shows them.
 export function getInitials(name: string) {

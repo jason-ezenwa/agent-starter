@@ -1,8 +1,9 @@
-import type { SavedDocumentRef } from '@agent-app/contracts'
+import type { DocumentKind, DocumentResponse, SavedDocumentRef, SessionDetail, SessionStatus, UsageCount } from '@agent-app/contracts'
 import type { UIMessage } from 'ai'
 import type { VariantProps } from 'class-variance-authority'
 import type { badgeVariants } from '@/components/ui/badge'
 import type { IconComponent } from '@/components/session/session.types'
+import type { SessionChatState } from './chat/chat.types'
 
 export type BadgeVariant = NonNullable<VariantProps<typeof badgeVariants>['variant']>
 
@@ -28,3 +29,19 @@ export type MessageBlock =
 
 export type Part = UIMessage['parts'][number]
 export type ToolPart = Extract<Part, { toolCallId: string }>
+
+export type SubmitErrorProps = { error: unknown }
+
+export type NewSessionFormProps = { usageLabel?: string }
+
+export type SessionMenuProps = { sessionId: string; archived: boolean }
+
+export type SessionViewProps = { session: SessionDetail; fresh: boolean }
+
+export type SessionScreenProps = { session: SessionDetail; chat: SessionChatState }
+
+export type StatusBadgeProps = { status: SessionStatus }
+
+export type UsageCountMeterProps = { label: string; usage: UsageCount }
+
+export type DocumentOfKind<Kind extends DocumentKind> = Extract<DocumentResponse, { kind: Kind }>

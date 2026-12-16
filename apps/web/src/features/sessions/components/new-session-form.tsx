@@ -9,6 +9,7 @@ import { useCreateSession } from '../hooks/use-sessions'
 import { formatResetDate } from '../session-format'
 import { FORM_ERRORS } from '../sessions.constants'
 import type { SessionPageState } from '../chat/chat.types'
+import type { SubmitErrorProps, NewSessionFormProps } from '../sessions.types'
 
 function requestFor(value: string): CreateSessionRequest | string {
   const trimmed = value.trim()
@@ -17,7 +18,7 @@ function requestFor(value: string): CreateSessionRequest | string {
   return { message: trimmed }
 }
 
-function SubmitError({ error }: { error: unknown }) {
+function SubmitError({ error }: SubmitErrorProps) {
   if (error instanceof ApiError && error.code === 'monthly-session-limit') {
     const body: Partial<Record<keyof MonthlySessionLimitError, unknown>> = error.body ?? {}
     const limit = typeof body.limit === 'number' ? body.limit : SESSION_LIMITS.sessionsPerMonth
@@ -39,7 +40,7 @@ function SubmitError({ error }: { error: unknown }) {
 }
 
 // Starts a session from its first message, and opens it to answer that message.
-export function NewSessionForm({ usageLabel }: { usageLabel?: string }) {
+export function NewSessionForm({ usageLabel }: NewSessionFormProps) {
   const navigate = useNavigate()
   const createSession = useCreateSession()
 

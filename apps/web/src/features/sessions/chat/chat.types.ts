@@ -1,7 +1,7 @@
 import type { SessionErrorCode } from '@agent-app/contracts'
 import type { UIMessage } from 'ai'
 import type { ComposerStatus } from '@/components/session/session.types'
-import type { DocumentAnnouncement } from '../sessions.types'
+import type { DocumentAnnouncement, ToolStep as ToolStepData } from '../sessions.types'
 import type { CHAT_ERRORS } from './chat.constants'
 
 // The server's codes, plus `failed` for anything else.
@@ -36,3 +36,29 @@ export type SessionChatState = {
   stopping: boolean
   stop: () => Promise<void>
 }
+
+export type AgentStepProps = { step: ToolStepData }
+
+export type AgentStepsProps = { steps: ToolStepData[] }
+
+export type SessionComposerProps = {
+  state: SessionComposerState
+  messageLimit: number
+  draft?: string
+  onSend: (text: string) => void
+  onStop: () => void
+}
+
+export type AgentReplyProps = DocumentCardProps & { message: UIMessage; live: boolean }
+
+export type TurnErrorProps = { error: ChatErrorCode; onRetry: () => void }
+
+export type SessionConversationProps = DocumentCardProps & {
+  messages: UIMessage[]
+  // A reply is on its way, here or from a turn started elsewhere.
+  working: boolean
+  error: ChatErrorCode | null
+  onRetry: () => void
+}
+
+export type ErrorResponseBody = { code?: unknown }

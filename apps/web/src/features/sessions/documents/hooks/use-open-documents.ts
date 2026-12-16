@@ -3,13 +3,13 @@ import type { UIMessage } from 'ai'
 import { useState } from 'react'
 import { latestDocuments } from '../../session-parts'
 import type { DocumentAnnouncement } from '../../sessions.types'
-import type { OpenDocument, OutputTab } from '../documents.types'
+import type { OpenDocument, OutputTab, PinnedDocument } from '../documents.types'
 
 // The panel's tab and the document each tab shows. A document opened from a card stays
 // until a newer one of its kind arrives; otherwise each tab shows the newest of its kind.
 export function useOpenDocuments(messages: UIMessage[]) {
   const [tab, setTab] = useState<OutputTab>(DOCUMENT_KINDS[0])
-  const [pinned, setPinned] = useState<{ document: OpenDocument; newestWhenOpened: string | undefined } | null>(null)
+  const [pinned, setPinned] = useState<PinnedDocument | null>(null)
 
   const latest = latestDocuments(messages)
 

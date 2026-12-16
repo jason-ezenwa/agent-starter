@@ -5,8 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { profileQueryOptions } from '@/lib/profile/profile-api'
 import { formatAnswer } from '@/lib/profile/profile-format'
+import type { AnswerProps } from '../profile.types'
 
-function Answer({ label, value }: { label: string; value: string }) {
+function Answer({ label, value }: AnswerProps) {
   return (
     <div className="grid grid-cols-1 gap-1 border-border-soft py-3 not-first:border-t sm:grid-cols-[12.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
       <dt className="text-small text-muted-foreground">{label}</dt>

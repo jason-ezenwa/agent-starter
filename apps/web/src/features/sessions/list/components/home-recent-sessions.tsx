@@ -3,9 +3,10 @@ import { PATHS } from '@/lib/auth/auth.constants'
 import { useSessionList } from '../../hooks/use-sessions'
 import { HOME_RECENT_SESSIONS_LIMIT } from '../list.constants'
 import { SessionRow } from './session-row'
+import type { HomeRecentSessionsProps } from '../list.types'
 
 // Home's list of the latest active sessions, with the month's count beside the heading.
-export function HomeRecentSessions({ usageLabel }: { usageLabel?: string }) {
+export function HomeRecentSessions({ usageLabel }: HomeRecentSessionsProps) {
   const { data } = useSessionList(false)
   const sessions = data?.pages[0]?.items ?? []
 

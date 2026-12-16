@@ -1,11 +1,11 @@
-import type { UsageCount } from '@agent-app/contracts'
 import { useId } from 'react'
 import { Meter } from '@/components/ui/meter'
 import { useUsage } from '../hooks/use-sessions'
 import { formatResetDate } from '../session-format'
+import type { UsageCountMeterProps } from '../sessions.types'
 
 // One monthly count against its cap, with the reset date once it runs out.
-function UsageCountMeter({ label, usage }: { label: string; usage: UsageCount }) {
+function UsageCountMeter({ label, usage }: UsageCountMeterProps) {
   const labelId = useId()
   const { used, limit, resetsAt } = usage
 

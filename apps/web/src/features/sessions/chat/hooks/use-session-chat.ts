@@ -7,7 +7,7 @@ import { asUIMessages, hasUnansweredMessage, messageBlocks, messageText } from '
 import { sessionQueryOptions, stopTurn, turnsUrl } from '../../sessions-api'
 import { SESSION_QUERY_KEYS } from '../../sessions.constants'
 import { REFUSED_TURN_CODES } from '../chat.constants'
-import type { ChatErrorCode, SessionChatState, TurnErrorCode, UnsentDraft } from '../chat.types'
+import type { ChatErrorCode, ErrorResponseBody, SessionChatState, TurnErrorCode, UnsentDraft } from '../chat.types'
 import { useRefreshSessionLists } from '../../hooks/use-sessions'
 import { useJustStarted } from './use-just-started'
 
@@ -18,7 +18,7 @@ function errorCode(error: Error | undefined): TurnErrorCode | null {
   if (!error.responseBody) return 'failed'
 
   try {
-    const { code } = JSON.parse(error.responseBody) as { code?: unknown }
+    const { code } = JSON.parse(error.responseBody) as ErrorResponseBody
     return isOneOf(SESSION_ERROR_CODES, code) ? code : 'failed'
   } catch {
     return 'failed'
