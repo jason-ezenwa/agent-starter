@@ -1,4 +1,4 @@
-import type { ComponentType, SVGProps } from 'react'
+import type { ComponentProps, ComponentType, ReactNode, SVGProps } from 'react'
 
 export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 
@@ -52,4 +52,45 @@ export type ToolStepContextValue = { running: boolean; unfinished: boolean }
 export type SessionThreadContextValue = {
   state: { following: boolean }
   actions: { jumpToBottom: (behavior?: ScrollBehavior) => void }
+}
+
+export type ComposerProps = Omit<ComponentProps<'div'>, 'onSubmit'> & {
+  status: ComposerStatus
+  // Text to start with, such as a message the server refused.
+  draft?: string
+  onSend: (text: string) => void
+  onStop: () => void
+}
+
+export type ComposerFormProps = Omit<ComponentProps<'form'>, 'onSubmit'> & { layout?: 'inline' | 'stacked' }
+
+export type ComposerInputProps = Omit<ComponentProps<'textarea'>, 'value' | 'onChange' | 'disabled'> & { label: string }
+
+export type HeadingProps = { children?: ReactNode }
+
+export type MessageMarkdownProps = { children: string }
+
+export type OutputCardProps = Omit<ComponentProps<'button'>, 'type' | 'aria-pressed'> & { active: boolean }
+
+export type OutputCardIconProps = { icon: IconComponent; className?: string }
+
+export type SessionThreadProps = ComponentProps<'div'> & { jumpLabel?: string }
+
+export type SessionThreadFollowProps = { resetKey: number }
+
+export type SpinProps = { className?: string }
+
+export type ToolStepsProps = ComponentProps<'div'> & { running: boolean }
+
+export type ToolStepsWorkingProps = { children: string }
+
+export type ToolStepsToggleProps = { children: string }
+
+export type ToolStepProps = ComponentProps<'li'> & { running: boolean; unfinished: boolean }
+
+export type ToolStepIconProps = { icon: IconComponent }
+
+export type SpeechWindow = typeof window & {
+  SpeechRecognition?: SpeechRecognitionConstructor
+  webkitSpeechRecognition?: SpeechRecognitionConstructor
 }

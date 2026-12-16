@@ -3,11 +3,11 @@ import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { PATHS } from '@/lib/auth/auth.constants'
 import { useSessionList } from '../../hooks/use-sessions'
-import type { ListTab } from '../list.types'
+import type { SessionListProps } from '../list.types'
 import { SessionRow } from './session-row'
 
 // One tab's list, a page at a time.
-export function SessionList({ tab }: { tab: ListTab }) {
+export function SessionList({ tab }: SessionListProps) {
   const { data, isPending, isError, hasNextPage, fetchNextPage, isFetchingNextPage } = useSessionList(tab === 'archived')
   const sessions = data?.pages.flatMap((page) => page.items) ?? []
 

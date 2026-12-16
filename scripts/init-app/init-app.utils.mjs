@@ -74,6 +74,7 @@ function luminance(hex) {
     const value = channel / 255;
     return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
   });
+
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
@@ -124,6 +125,7 @@ export function renameText(text, current, options) {
     [current.packageName, options.slug],
     [current.slug, options.slug],
   ]);
+
   // Longest first, so the package name wins over a slug it contains.
   const pattern = new RegExp([...replacements.keys()].sort((a, b) => b.length - a.length).map(escapeRegExp).join("|"), "g");
   return text.replace(pattern, (match) => replacements.get(match));

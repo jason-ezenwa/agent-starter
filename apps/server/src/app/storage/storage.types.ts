@@ -33,3 +33,5 @@ export type StoredObjectInfo = {
   contentType: string;
   metadata: Record<string, string>;
 };
+
+export type S3Error = { $metadata?: { httpStatusCode?: number } };

@@ -4,14 +4,14 @@ import { CircleNotchIcon } from '@phosphor-icons/react/dist/csr/CircleNotch'
 import { Children, useId, useState, type ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 import { ToolStepContext, ToolStepsContext, useToolStep, useToolSteps } from './tool-steps-context'
-import type { IconComponent, ToolStepsContextValue } from './session.types'
+import type { ToolStepsContextValue, SpinProps, ToolStepsProps, ToolStepsWorkingProps, ToolStepsToggleProps, ToolStepProps, ToolStepIconProps } from './session.types'
 
-function Spin({ className }: { className?: string }) {
+function Spin({ className }: SpinProps) {
   return <CircleNotchIcon weight="bold" aria-hidden="true" className={cn('animate-spin motion-reduce:animate-none', className)} />
 }
 
 // The tools an agent ran. Open while any runs; once settled, folded away until opened.
-function ToolSteps({ running, className, ...props }: ComponentProps<'div'> & { running: boolean }) {
+function ToolSteps({ running, className, ...props }: ToolStepsProps) {
   const [opened, setOpened] = useState(false)
   const listId = useId()
 
@@ -29,7 +29,7 @@ function ToolSteps({ running, className, ...props }: ComponentProps<'div'> & { r
 }
 
 // Shown while a step runs, beside a spinner.
-function ToolStepsWorking({ children }: { children: string }) {
+function ToolStepsWorking({ children }: ToolStepsWorkingProps) {
   const { state } = useToolSteps()
   if (!state.running) return null
 
@@ -42,7 +42,7 @@ function ToolStepsWorking({ children }: { children: string }) {
 }
 
 // Shown once settled, to open and fold the list.
-function ToolStepsToggle({ children }: { children: string }) {
+function ToolStepsToggle({ children }: ToolStepsToggleProps) {
   const { state, actions, meta } = useToolSteps()
   if (state.running) return null
 
@@ -93,7 +93,7 @@ function ToolStep({
   unfinished,
   className,
   ...props
-}: ComponentProps<'li'> & { running: boolean; unfinished: boolean }) {
+}: ToolStepProps) {
   return (
     <ToolStepContext value={{ running, unfinished }}>
       <li
@@ -106,7 +106,7 @@ function ToolStep({
 }
 
 // The step's icon, or a spinner while it runs.
-function ToolStepIcon({ icon: StepIcon }: { icon: IconComponent }) {
+function ToolStepIcon({ icon: StepIcon }: ToolStepIconProps) {
   const { running } = useToolStep()
   if (running) return <Spin className="size-3.5" />
   return <StepIcon aria-hidden="true" className="size-3.5 shrink-0" />

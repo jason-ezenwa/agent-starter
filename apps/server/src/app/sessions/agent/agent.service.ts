@@ -39,7 +39,7 @@ import {
   COMPACTION_TRIGGER_TOKENS,
   REPLY_FAILED_TEXT,
 } from './agent.constants';
-import type { RunningTurn, TurnFailure } from './agent.types';
+import type { RunningTurn, TurnFailure, TurnResult } from './agent.types';
 import { droppedThinking, profileSystemMessage } from './agent.utils';
 
 const generateMessageId = createIdGenerator({ prefix: 'msg', size: 16 });
@@ -61,6 +61,7 @@ function closeAfter(
           failure === 'declined-and-kept'
             ? 'first-message-declined'
             : 'reply-declined';
+
         controller.enqueue({ type: 'error', errorText });
       } else if (failure === 'empty-reply') {
         controller.enqueue({ type: 'error', errorText: REPLY_FAILED_TEXT });
@@ -241,10 +242,7 @@ export class AgentService {
   // unsigned thinking that breaks later requests. Saved documents stay.
   private async saveReply(
     turn: ClaimedTurn,
-    result: {
-      totalUsage: PromiseLike<LanguageModelUsage>;
-      steps: PromiseLike<unknown[]>;
-    },
+    result: TurnResult,
     // The provider's own reason the last step ended, such as Anthropic's `refusal`.
     stopReason: () => string | undefined,
     stream: ReadableStream<UIMessageChunk>,

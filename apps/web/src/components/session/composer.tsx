@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ComposerContext, useComposer } from './composer-context'
 import { appendDictation } from './dictation-text'
-import type { ComposerContextValue, ComposerStatus } from './session.types'
+import type { ComposerContextValue, ComposerProps, ComposerFormProps, ComposerInputProps } from './session.types'
 import { useDictation } from './use-dictation'
 
 // Holds the draft and sends it trimmed. Remount it with a new key to start from another draft.
@@ -18,13 +18,7 @@ function Composer({
   onStop,
   className,
   ...props
-}: Omit<ComponentProps<'div'>, 'onSubmit'> & {
-  status: ComposerStatus
-  // Text to start with, such as a message the server refused.
-  draft?: string
-  onSend: (text: string) => void
-  onStop: () => void
-}) {
+}: ComposerProps) {
   const [text, setText] = useState(draft)
   const canSend = status === 'open' && text.trim().length > 0
   // The draft as it was when dictation started, which what is heard is added to.
@@ -79,7 +73,7 @@ function ComposerForm({
   layout = 'inline',
   className,
   ...props
-}: Omit<ComponentProps<'form'>, 'onSubmit'> & { layout?: 'inline' | 'stacked' }) {
+}: ComposerFormProps) {
   const { actions } = useComposer()
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -108,7 +102,7 @@ function ComposerInput({
   className,
   onKeyDown: onKeyDownProp,
   ...props
-}: Omit<ComponentProps<'textarea'>, 'value' | 'onChange' | 'disabled'> & { label: string }) {
+}: ComposerInputProps) {
   const { state, actions } = useComposer()
 
   function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {

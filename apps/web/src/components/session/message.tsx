@@ -1,6 +1,7 @@
-import { memo, type ComponentProps, type ReactNode } from 'react'
+import { memo, type ComponentProps } from 'react'
 import Markdown, { type Components } from 'react-markdown'
 import { cn } from '@/lib/utils'
+import type { HeadingProps, MessageMarkdownProps } from './session.types'
 
 // The user's messages sit in a bubble on the right.
 function UserMessage({ className, ...props }: ComponentProps<'div'>) {
@@ -23,7 +24,7 @@ function AgentMessage({ className, ...props }: ComponentProps<'div'>) {
   return <div data-slot="agent-message" className={cn('flex flex-col gap-3 text-reading wrap-anywhere', className)} {...props} />
 }
 
-function Heading({ children }: { children?: ReactNode }) {
+function Heading({ children }: HeadingProps) {
   return (
     <p>
       <strong>{children}</strong>
@@ -48,7 +49,7 @@ const COMPONENTS: Components = {
 }
 
 // Agents write Markdown. Memoised, so a streaming reply re-parses only the text that changed, not the whole thread.
-const MessageMarkdown = memo(function MessageMarkdown({ children }: { children: string }) {
+const MessageMarkdown = memo(function MessageMarkdown({ children }: MessageMarkdownProps) {
   return (
     <Markdown components={COMPONENTS} disallowedElements={['img']} unwrapDisallowed>
       {children}

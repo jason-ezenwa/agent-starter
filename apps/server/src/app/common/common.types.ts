@@ -1,6 +1,6 @@
 import type { UserSession } from '@thallesp/nestjs-better-auth';
 import type { Types } from 'mongoose';
-import type { auth } from '../../lib/auth';
+import type { auth } from '../../lib/auth/auth';
 
 export type SessionUser = UserSession<typeof auth>['user'];
 

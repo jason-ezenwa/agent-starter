@@ -85,6 +85,7 @@ export function parseProfileForm(fields: readonly ProfileFieldDefinition[], valu
     }
 
     if (value === null || isEmpty(value)) continue
+
     if (value instanceof File) files[field.key] = withMimeType(value)
     else if (field.kind === 'number') answers[field.key] = Number(String(value).trim())
     else answers[field.key] = Array.isArray(value) ? value : value.trim()

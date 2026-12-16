@@ -8,7 +8,7 @@ import { fakeR2 } from '../../../../test/integration/fake-r2';
 import {
   signUp,
   TEST_ORIGIN,
-} from '../../../lib/__integration__/sign-up.fixture';
+} from '../../../lib/auth/__integration__/sign-up.fixture';
 import { ProfileGateModule } from '../profile-gate.module';
 import { RequireProfileGuard } from '../require-profile.guard';
 
@@ -145,6 +145,7 @@ describe('Profile (integration)', () => {
       expect(created.status).toBe(201);
 
       const file = { originalName: 'Brief.pdf', mimeType: PDF, size: 64 };
+
       expect(created.body.answers).toEqual({
         ...answers,
         'reference-file': file,
@@ -227,6 +228,7 @@ describe('Profile (integration)', () => {
       ]);
 
       expect(responses.map((r) => r.status).sort()).toEqual([201, 409]);
+
       expect(
         await getTestDatabase().collection('profiles').countDocuments(),
       ).toBe(1);

@@ -18,6 +18,7 @@ export class FakeResend {
   readonly handler = http.post(RESEND_EMAILS_URL, async ({ request }) => {
     if (this.failures > 0) {
       this.failures -= 1;
+
       return HttpResponse.json(
         { name: 'internal_server_error', message: 'Something went wrong' },
         { status: 500 },

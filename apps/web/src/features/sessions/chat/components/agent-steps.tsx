@@ -10,9 +10,9 @@ import {
   ToolStepsWorking,
 } from '@/components/session/tool-steps'
 import { FALLBACK_TOOL_STEP } from '../../sessions.constants'
-import type { ToolStep as ToolStepData } from '../../sessions.types'
+import type { AgentStepProps, AgentStepsProps } from '../chat.types'
 
-function AgentStep({ step }: { step: ToolStepData }) {
+function AgentStep({ step }: AgentStepProps) {
   return (
     <ToolStep running={step.running} unfinished={step.unfinished}>
       <ToolStepIcon icon={step.icon} />
@@ -33,7 +33,7 @@ export function AgentThinking() {
 
 // One step shows as it is. More: while one runs, a spinner, "Working" and the steps so far; once settled,
 // "N steps", folded away until opened.
-export function AgentSteps({ steps }: { steps: ToolStepData[] }) {
+export function AgentSteps({ steps }: AgentStepsProps) {
   const running = steps.some((step) => step.running)
   const [only] = steps
 

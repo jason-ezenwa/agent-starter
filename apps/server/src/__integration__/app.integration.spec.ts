@@ -29,6 +29,7 @@ describe('App (integration)', () => {
     expect(response.headers['access-control-allow-origin']).toBe(
       'http://localhost:5173',
     );
+
     expect(response.headers['access-control-allow-credentials']).toBe('true');
   });
 });

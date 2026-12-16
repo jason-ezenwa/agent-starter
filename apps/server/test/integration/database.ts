@@ -20,6 +20,7 @@ export function getTestDatabase(): Db {
   if (!client) {
     throw new Error('Test database is not connected. Is setup.ts loaded?');
   }
+
   return client.db(DATABASE_NAME);
 }
 
@@ -30,6 +31,7 @@ const MIGRATION_COLLECTIONS = new Set(['changelog', 'changelog_lock']);
 // place, so indexes created by migrations survive between tests.
 export async function clearTestDatabase(): Promise<void> {
   const collections = await getTestDatabase().collections();
+
   await Promise.all(
     collections
       .filter(

@@ -1,6 +1,5 @@
-import { DOCUMENT_KINDS, isDocumentKind, type DocumentKind } from '@agent-app/contracts'
+import { DOCUMENT_KINDS, isDocumentKind } from '@agent-app/contracts'
 import { useQuery } from '@tanstack/react-query'
-import type { ReactNode } from 'react'
 import {
   OutputPanel,
   OutputPanelBar,
@@ -13,11 +12,11 @@ import {
 } from '@/components/session/output-panel'
 import { documentQueryOptions } from '../../sessions-api'
 import { DOCUMENT_KIND_DISPLAY, EMPTY_TAB_COPY } from '../documents.constants'
-import type { OpenDocument, OutputTab } from '../documents.types'
+import type { OutputTab, DocumentContentProps, DocumentPanelProps, DocumentTabsProps, DocumentTabsFullWidthProps } from '../documents.types'
 import { NoteView } from './note-view'
 
 // Fetched by id when it opens; the response's kind picks how it is drawn.
-function DocumentContent({ sessionId, document }: { sessionId: string; document: OpenDocument }) {
+function DocumentContent({ sessionId, document }: DocumentContentProps) {
   const { data, isError } = useQuery(documentQueryOptions(sessionId, document.kind, document.id))
   const label = DOCUMENT_KIND_DISPLAY[document.kind].label.toLowerCase()
 
@@ -43,15 +42,7 @@ export function DocumentPanel({
   onTabChange,
   bar,
   children,
-}: {
-  sessionId: string
-  tab: OutputTab
-  // The document each tab shows: the one opened from a card, else the newest of its kind.
-  documents: Partial<Record<DocumentKind, OpenDocument>>
-  onTabChange: (tab: OutputTab) => void
-  bar: ReactNode
-  children?: ReactNode
-}) {
+}: DocumentPanelProps) {
   return (
     <OutputPanel
       value={tab}
@@ -81,7 +72,7 @@ export function DocumentPanel({
 }
 
 // One tab per kind, each with its icon, for the panel beside the chat. The children are further tabs.
-export function DocumentTabs({ children }: { children?: ReactNode }) {
+export function DocumentTabs({ children }: DocumentTabsProps) {
   return (
     <OutputPanelTabs aria-label="Outputs">
       {DOCUMENT_KINDS.map((kind) => {
@@ -100,7 +91,7 @@ export function DocumentTabs({ children }: { children?: ReactNode }) {
 }
 
 // The tabs across the width with no icons, for phones. The children are further tabs.
-export function DocumentTabsFullWidth({ children }: { children?: ReactNode }) {
+export function DocumentTabsFullWidth({ children }: DocumentTabsFullWidthProps) {
   return (
     <OutputPanelTabs fill aria-label="Outputs">
       {DOCUMENT_KINDS.map((kind) => (

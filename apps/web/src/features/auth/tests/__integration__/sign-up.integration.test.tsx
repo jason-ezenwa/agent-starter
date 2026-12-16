@@ -22,12 +22,14 @@ async function fillAndSubmit({
 describe('Sign up (integration)', () => {
   it('creates the account without the confirmation field and asks to check email', async () => {
     let body: unknown
+
     server.use(
       http.post(apiUrl('/api/auth/sign-up/email'), async ({ request }) => {
         body = await request.json()
         return HttpResponse.json({ token: null, user: { ...TEST_USER, emailVerified: false } })
       }),
     )
+
     const router = renderRoute('/sign-up')
 
     await fillAndSubmit()
@@ -35,6 +37,7 @@ describe('Sign up (integration)', () => {
     expect(await screen.findByRole('heading', { name: 'Check your email' })).toBeInTheDocument()
     expect(screen.getByText('We sent a link to ada@example.com. Open it to verify your address, then sign in.')).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/verify-email')
+
     expect(body).toEqual({
       name: 'Ada Obi',
       email: 'ada@example.com',
@@ -48,6 +51,7 @@ describe('Sign up (integration)', () => {
         HttpResponse.json({ message: 'Too many requests. Please try again later.' }, { status: 429 }),
       ),
     )
+
     renderRoute('/sign-up')
 
     await fillAndSubmit()
@@ -65,12 +69,14 @@ describe('Sign up (integration)', () => {
 
   it('refuses a name with a link before sending anything', async () => {
     let called = false
+
     server.use(
       http.post(apiUrl('/api/auth/sign-up/email'), () => {
         called = true
         return HttpResponse.json({ token: null, user: null })
       }),
     )
+
     renderRoute('/sign-up')
 
     await fillAndSubmit({ name: 'Claim https://bit.ly/x' })
@@ -85,6 +91,7 @@ describe('Sign up (integration)', () => {
         HttpResponse.json({ code: 'INVALID_NAME', message: 'Enter your name.' }, { status: 400 }),
       ),
     )
+
     renderRoute('/sign-up')
 
     await fillAndSubmit()

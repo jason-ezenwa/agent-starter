@@ -2,15 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { readTranscript } from './dictation-text'
 import { DICTATION_ERROR_MESSAGES } from './session.constants'
-import type { DictationState, SpeechRecognitionConstructor, SpeechRecognitionLike } from './session.types'
+import type { DictationState, SpeechRecognitionConstructor, SpeechRecognitionLike, SpeechWindow } from './session.types'
 
 // The browser's own speech recognition, free to use. Firefox has none, so dictation is unsupported there.
 function getSpeechRecognition(): SpeechRecognitionConstructor | undefined {
   if (typeof window === 'undefined') return undefined
-  const speechWindow = window as typeof window & {
-    SpeechRecognition?: SpeechRecognitionConstructor
-    webkitSpeechRecognition?: SpeechRecognitionConstructor
-  }
+
+  const speechWindow = window as SpeechWindow
+
   return speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition
 }
 
@@ -41,10 +40,12 @@ export function useDictation(onHeard: (heard: string) => void): DictationState {
     recognition.onresult = (event) => {
       if (isCurrent()) onHeard(readTranscript(event.results))
     }
+
     recognition.onerror = (event) => {
       const message = DICTATION_ERROR_MESSAGES[event.error]
       if (isCurrent() && message) toast.error(message)
     }
+
     recognition.onend = () => {
       if (!isCurrent()) return
       recognitionRef.current = null
@@ -53,6 +54,7 @@ export function useDictation(onHeard: (heard: string) => void): DictationState {
 
     recognitionRef.current = recognition
     setListening(true)
+
     try {
       recognition.start()
     } catch {

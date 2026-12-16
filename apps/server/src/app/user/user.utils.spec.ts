@@ -7,6 +7,7 @@ import { toUserResponse } from './user.utils';
 describe('toUserResponse', () => {
   const _id = new Types.ObjectId();
   const createdAt = new Date('2026-01-01T00:00:00.000Z');
+
   const user = mockOfType<UserDocument>({
     _id,
     name: 'Ada Obi',

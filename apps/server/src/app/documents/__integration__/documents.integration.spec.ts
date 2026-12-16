@@ -16,7 +16,7 @@ import {
 import {
   signUp,
   TEST_ORIGIN,
-} from '../../../lib/__integration__/sign-up.fixture';
+} from '../../../lib/auth/__integration__/sign-up.fixture';
 import {
   runTools as runToolsIn,
   type ToolCall,

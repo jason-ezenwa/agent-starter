@@ -13,6 +13,7 @@ import { StorageObjectNotFoundError } from './storage-bucket';
 import type {
   PutObjectOptions,
   R2Config,
+  S3Error,
   StoredObjectInfo,
 } from './storage.types';
 
@@ -32,10 +33,7 @@ export function createR2Client({
 }
 
 function isNotFound(error: unknown): boolean {
-  return (
-    (error as { $metadata?: { httpStatusCode?: number } }).$metadata
-      ?.httpStatusCode === 404
-  );
+  return (error as S3Error).$metadata?.httpStatusCode === 404;
 }
 
 // Cloudflare R2 through its S3-compatible API.

@@ -1,5 +1,4 @@
-const BYTES_PER_KB = 1024
-const BYTES_PER_MB = BYTES_PER_KB * 1024
+import { BYTES_PER_KB, BYTES_PER_MB } from './format-file-size.constants'
 
 export function formatFileSize(bytes: number) {
   return bytes >= BYTES_PER_MB

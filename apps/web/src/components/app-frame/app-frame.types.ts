@@ -25,3 +25,5 @@ export type AppFrameContextValue = {
   state: { sidebarOpen: boolean }
   actions: { setSidebarOpen: (open: boolean) => void }
 }
+
+export type AppSidebarProps = { inSheet?: boolean }

@@ -11,6 +11,7 @@ async function arriveFromSignUp() {
   server.use(
     http.post(apiUrl('/api/auth/sign-up/email'), () => HttpResponse.json({ token: null, user: null })),
   )
+
   const router = renderRoute('/sign-up')
   const user = userEvent.setup()
   await user.type(await screen.findByLabelText('Name'), 'Ada Obi')
@@ -26,12 +27,14 @@ describe('Email verification (integration)', () => {
   describe('check your email', () => {
     it('sends a new link', async () => {
       let body: unknown
+
       server.use(
         http.post(apiUrl('/api/auth/send-verification-email'), async ({ request }) => {
           body = await request.json()
           return HttpResponse.json({ status: true })
         }),
       )
+
       await arriveFromSignUp()
 
       await userEvent.click(screen.getByRole('button', { name: 'Send a new link' }))
@@ -46,6 +49,7 @@ describe('Email verification (integration)', () => {
           HttpResponse.json({ message: 'Too many requests. Please try again later.' }, { status: 429 }),
         ),
       )
+
       await arriveFromSignUp()
 
       await userEvent.click(screen.getByRole('button', { name: 'Send a new link' }))

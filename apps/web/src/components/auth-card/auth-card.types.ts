@@ -16,3 +16,7 @@ export type AuthNoticeProps = {
   description: string
   action: { label: string; to: string }
 }
+
+export type AuthPanelProps = { children: ReactNode }
+
+export type AuthShellProps = { children: ReactNode }

@@ -3,7 +3,7 @@ import { useEffect, useRef, type ComponentProps } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { SessionThreadContext, useSessionThread } from './session-thread-context'
-import type { SessionThreadContextValue } from './session.types'
+import type { SessionThreadContextValue, SessionThreadProps, SessionThreadFollowProps } from './session.types'
 import { useFollowBottom } from './use-follow-bottom'
 
 // The conversation beside any output: a scrolling thread above a docked footer, both in one reading column.
@@ -19,7 +19,7 @@ function SessionChat({ className, ...props }: ComponentProps<'section'>) {
 
 // Follows a streaming reply while the reader is near the bottom, and lets them scroll up freely, offering
 // a jump back down. Bottom padding the composer's height keeps the last message clear of it.
-function SessionThread({ className, children, jumpLabel = 'Jump to latest', ...props }: ComponentProps<'div'> & { jumpLabel?: string }) {
+function SessionThread({ className, children, jumpLabel = 'Jump to latest', ...props }: SessionThreadProps) {
   const scroller = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
   const { following, onScroll, jumpToBottom } = useFollowBottom(scroller, content)
@@ -51,7 +51,7 @@ function SessionThread({ className, children, jumpLabel = 'Jump to latest', ...p
 }
 
 // Scrolls to the bottom and follows again whenever `resetKey` changes, such as when the reader sends a message.
-function SessionThreadFollow({ resetKey }: { resetKey: number }) {
+function SessionThreadFollow({ resetKey }: SessionThreadFollowProps) {
   const { actions } = useSessionThread()
   const { jumpToBottom } = actions
 

@@ -1,9 +1,8 @@
 import { config } from 'dotenv';
 import { isDeployedEnv } from './app-env';
+import { DEV_WEB_ORIGIN } from './trusted-origins.constants';
 
 config();
-
-export const DEV_WEB_ORIGIN = 'http://localhost:5173';
 
 const devOrigins = isDeployedEnv() ? [] : [DEV_WEB_ORIGIN];
 

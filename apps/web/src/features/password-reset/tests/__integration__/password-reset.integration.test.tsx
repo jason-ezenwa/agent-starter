@@ -26,12 +26,14 @@ describe('Password reset (integration)', () => {
 
     it('asks for a link and says where it went', async () => {
       let body: unknown
+
       server.use(
         http.post(apiUrl('/api/auth/request-password-reset'), async ({ request }) => {
           body = await request.json()
           return HttpResponse.json({ status: true })
         }),
       )
+
       renderRoute('/forgot-password')
       const user = userEvent.setup()
 
@@ -49,6 +51,7 @@ describe('Password reset (integration)', () => {
           HttpResponse.json({ message: 'Too many requests.' }, { status: 429 }),
         ),
       )
+
       renderRoute('/forgot-password')
       const user = userEvent.setup()
 
@@ -62,12 +65,14 @@ describe('Password reset (integration)', () => {
   describe('reset password', () => {
     it('sets the new password with the token from the link', async () => {
       let body: unknown
+
       server.use(
         http.post(apiUrl('/api/auth/reset-password'), async ({ request }) => {
           body = await request.json()
           return HttpResponse.json({ status: true })
         }),
       )
+
       renderRoute('/reset-password?token=token-1')
 
       await setNewPassword('a-brand-new-password')
@@ -90,6 +95,7 @@ describe('Password reset (integration)', () => {
           HttpResponse.json({ code: 'INVALID_TOKEN', message: 'Invalid token' }, { status: 400 }),
         ),
       )
+
       renderRoute('/reset-password?token=token-1')
 
       await setNewPassword('a-brand-new-password')

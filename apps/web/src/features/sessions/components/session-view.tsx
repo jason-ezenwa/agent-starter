@@ -22,7 +22,7 @@ import { DocumentPanel, DocumentTabs, DocumentTabsFullWidth } from '../documents
 import { useOpenDocuments } from '../documents/hooks/use-open-documents'
 import type { SessionComposerState, SessionChatState } from '../chat/chat.types'
 import { CRUMBS } from '../sessions.constants'
-import type { DocumentAnnouncement } from '../sessions.types'
+import type { DocumentAnnouncement, SessionViewProps, SessionScreenProps } from '../sessions.types'
 import { SessionMenu } from './session-menu'
 import { StatusBadge } from './status-badge'
 
@@ -34,12 +34,12 @@ function composerState(session: SessionDetail, chat: SessionChatState): SessionC
   return chat.busy || chat.waiting ? 'busy' : 'open'
 }
 
-export function SessionView({ session, fresh }: { session: SessionDetail; fresh: boolean }) {
+export function SessionView({ session, fresh }: SessionViewProps) {
   return <SessionScreen session={session} chat={useSessionChat(session, fresh)} />
 }
 
 // The session page around a conversation, wherever it comes from.
-export function SessionScreen({ session, chat }: { session: SessionDetail; chat: SessionChatState }) {
+export function SessionScreen({ session, chat }: SessionScreenProps) {
   const wide = useMediaQuery(WIDE_SCREEN_QUERY)
   const outputs = useOpenDocuments(chat.messages)
 

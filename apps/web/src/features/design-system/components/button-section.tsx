@@ -2,11 +2,8 @@ import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { DownloadSimpleIcon } from '@phosphor-icons/react/dist/csr/DownloadSimple'
 import { PlusIcon } from '@phosphor-icons/react/dist/csr/Plus'
 import { Button } from '@/components/ui/button'
+import { iconSizes, sizes, variants } from '../design-system.constants'
 import { Section, Specimen } from './section.tsx'
-
-const variants = ['primary', 'secondary', 'ghost', 'destructive', 'link', 'brand'] as const
-const sizes = ['sm', 'default', 'touch', 'lg', 'xl'] as const
-const iconSizes = ['icon-sm', 'icon', 'icon-lg', 'icon-touch', 'icon-float'] as const
 
 export function ButtonSection() {
   return (

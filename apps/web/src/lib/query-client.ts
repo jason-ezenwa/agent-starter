@@ -1,7 +1,6 @@
 import { QueryClient } from '@tanstack/react-query'
 import { ApiError } from './api/api-fetch'
-
-const MAX_RETRIES = 2
+import { MAX_RETRIES } from './query-client.constants'
 
 export const queryClient = new QueryClient({
   defaultOptions: {

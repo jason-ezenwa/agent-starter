@@ -1,4 +1,4 @@
-import type { ProfileResponse } from '@agent-app/contracts'
+import type { ProfileFieldDefinition, ProfileResponse } from '@agent-app/contracts'
 import type { ReactNode } from 'react'
 
 export type FormRowProps = {
@@ -14,3 +14,7 @@ export type OnboardingFormProps = {
   onSaved: (profile: ProfileResponse) => void
   onAlreadyOnboarded: () => void
 }
+
+export type ProfileFieldProps = { field: ProfileFieldDefinition }
+
+export type ProfileFieldsProps = { fields: readonly ProfileFieldDefinition[] }

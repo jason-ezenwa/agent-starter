@@ -29,6 +29,7 @@ function FileDrop({
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
   const showFile = file && !invalid
+
   const FileIcon = file?.name.toLowerCase().endsWith(".docx")
     ? FileDocIcon
     : file?.type.startsWith("image/")

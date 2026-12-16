@@ -1,6 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { getTestDatabase } from '../../../test/integration/database';
+import { getTestDatabase } from '../../../../test/integration/database';
 
 export const TEST_ORIGIN = 'http://localhost:5173';
 export const TEST_PASSWORD = 'correct-horse-battery';
@@ -42,6 +42,7 @@ export async function signUp(
     .expect(200);
 
   const cookie = signedIn.get('Set-Cookie');
+
   if (!cookie) {
     throw new Error('Sign-in did not set a session cookie');
   }

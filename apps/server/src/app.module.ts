@@ -10,8 +10,8 @@ import { StorageModule } from './app/storage/storage.module';
 import { THROTTLER_OPTIONS } from './app/throttle/throttle.constants';
 import { UserModule } from './app/user/user.module';
 import { AppController } from './app.controller';
-import { auth } from './lib/auth';
-import { AuthIndexesProvider } from './lib/auth-indexes.provider';
+import { auth } from './lib/auth/auth';
+import { AuthIndexesProvider } from './lib/auth/auth-indexes.provider';
 import { DATABASE_NAME, getMongoUri } from './lib/database';
 
 @Module({

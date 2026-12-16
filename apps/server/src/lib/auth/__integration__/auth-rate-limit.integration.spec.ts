@@ -1,16 +1,9 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import {
-  afterAll,
-  beforeAll,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vitest';
-import { createTestApp } from '../../../test/integration/create-test-app';
-import { getTestDatabase } from '../../../test/integration/database';
-import { RESOLVED_CLIENT_IP_HEADER } from '../client-ip/client-ip.constants';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { createTestApp } from '../../../../test/integration/create-test-app';
+import { getTestDatabase } from '../../../../test/integration/database';
+import { RESOLVED_CLIENT_IP_HEADER } from '../../client-ip/client-ip.constants';
 import { TEST_ORIGIN, TEST_PASSWORD } from './sign-up.fixture';
 
 // Rate limiting is off in tests and on when deployed, here behind an edge that
@@ -29,7 +22,6 @@ describe('Auth rate limits (integration)', () => {
   beforeAll(async () => {
     app = await createTestApp();
   });
-
 
   afterAll(async () => {
     await app.close();
@@ -64,9 +56,11 @@ describe('Auth rate limits (integration)', () => {
 
   it('allows three sign-ups per client in fifteen minutes', async () => {
     const statuses: number[] = [];
+
     for (let index = 0; index < 4; index++) {
       statuses.push((await signUpAs(CLIENT, index)).status);
     }
+
     const otherClient = await signUpAs(OTHER_CLIENT, 4);
 
     expect(statuses).toEqual([200, 200, 200, 429]);
@@ -75,11 +69,13 @@ describe('Auth rate limits (integration)', () => {
 
   it('ignores the headers a caller can set to dodge the limit', async () => {
     const statuses: number[] = [];
+
     for (let index = 0; index < 4; index++) {
       const response = await signUpAs(CLIENT, index, {
         'x-forwarded-for': `203.0.113.${index + 1}`,
         [RESOLVED_CLIENT_IP_HEADER]: `198.51.100.${index + 1}`,
       });
+
       statuses.push(response.status);
     }
 
@@ -88,14 +84,17 @@ describe('Auth rate limits (integration)', () => {
 
   it('falls back to the connection address without the edge header', async () => {
     const statuses: number[] = [];
+
     for (let index = 0; index < 4; index++) {
       const response = await post('/sign-up/email', {
         email: `user-${index}@example.com`,
         name: 'Ada Obi',
         password: TEST_PASSWORD,
       });
+
       statuses.push(response.status);
     }
+
     const viaEdge = await signUpAs(CLIENT, 4);
 
     expect(statuses).toEqual([200, 200, 200, 429]);
@@ -114,12 +113,14 @@ describe('Auth rate limits (integration)', () => {
 
   it('allows three verification emails per client in fifteen minutes', async () => {
     const statuses: number[] = [];
+
     for (let index = 0; index < 4; index++) {
       const response = await post(
         '/send-verification-email',
         { email: 'nobody@example.com' },
         { 'cf-connecting-ip': CLIENT },
       );
+
       statuses.push(response.status);
     }
 
@@ -128,12 +129,14 @@ describe('Auth rate limits (integration)', () => {
 
   it('allows three password reset emails per client in fifteen minutes', async () => {
     const statuses: number[] = [];
+
     for (let index = 0; index < 4; index++) {
       const response = await post(
         '/request-password-reset',
         { email: 'nobody@example.com' },
         { 'cf-connecting-ip': CLIENT },
       );
+
       statuses.push(response.status);
     }
 

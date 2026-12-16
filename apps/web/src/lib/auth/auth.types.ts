@@ -8,3 +8,5 @@ export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>
 
 // Why sign-up didn't go through, beyond a field's own error.
 export type SignUpProblem = { kind: 'error'; message: string }
+
+export type PasswordPair = { password: string; confirmPassword: string }

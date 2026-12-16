@@ -1,13 +1,9 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createTestApp } from '../../../test/integration/create-test-app';
-import { getTestDatabase } from '../../../test/integration/database';
-import {
-  signUp,
-  TEST_ORIGIN,
-  TEST_PASSWORD,
-} from './sign-up.fixture';
+import { createTestApp } from '../../../../test/integration/create-test-app';
+import { getTestDatabase } from '../../../../test/integration/database';
+import { signUp, TEST_ORIGIN, TEST_PASSWORD } from './sign-up.fixture';
 
 describe('Email and password auth (integration)', () => {
   let app: INestApplication;
@@ -15,7 +11,6 @@ describe('Email and password auth (integration)', () => {
   beforeAll(async () => {
     app = await createTestApp();
   });
-
 
   afterAll(async () => {
     await app.close();
@@ -41,6 +36,7 @@ describe('Email and password auth (integration)', () => {
 
       expect(response.status).toBe(200);
       expect(user?._id.toHexString()).toBe(response.body.user.id);
+
       expect(response.get('Set-Cookie')?.join(';') ?? '').not.toContain(
         'better-auth.session_token',
       );
@@ -57,6 +53,7 @@ describe('Email and password auth (integration)', () => {
       });
 
       expect(response.status).toBe(200);
+
       expect(await getTestDatabase().collection('users').countDocuments()).toBe(
         1,
       );
@@ -86,6 +83,7 @@ describe('Email and password auth (integration)', () => {
 
       expect(response.status).toBe(400);
       expect(response.body.code).toBe('INVALID_NAME');
+
       expect(await getTestDatabase().collection('users').countDocuments()).toBe(
         0,
       );
@@ -115,6 +113,7 @@ describe('Email and password auth (integration)', () => {
       const user = await getTestDatabase()
         .collection('users')
         .findOne({ email: 'ada@example.com' });
+
       expect(user?.name).toBe('Ada Obi');
     });
   });
@@ -173,6 +172,7 @@ describe('Email and password auth (integration)', () => {
       });
 
       expect(response.status).toBe(200);
+
       expect(response.get('Set-Cookie')?.join(';')).toContain(
         'better-auth.session_token',
       );
