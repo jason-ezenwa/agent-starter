@@ -1,17 +1,10 @@
 import { APP_CONFIG } from '@agent-app/contracts';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import {
-  afterAll,
-  beforeAll,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vitest';
-import { createTestApp } from '../../../test/integration/create-test-app';
-import { getTestDatabase } from '../../../test/integration/database';
-import { fakeResend } from '../../../test/integration/fake-resend';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { createTestApp } from '../../../../test/integration/create-test-app';
+import { getTestDatabase } from '../../../../test/integration/database';
+import { fakeResend } from '../../../../test/integration/fake-resend';
 import { TEST_ORIGIN, TEST_PASSWORD } from './sign-up.fixture';
 
 const EMAIL = 'ada@example.com';
@@ -24,7 +17,6 @@ describe('Email verification (integration)', () => {
   beforeAll(async () => {
     app = await createTestApp();
   });
-
 
   afterAll(async () => {
     await app.close();

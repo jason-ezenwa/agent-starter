@@ -137,13 +137,13 @@ Change them to suit yours.
 | --- | --- | --- |
 | CI deploys | Web on Cloudflare Pages through `wrangler` once checks pass (skipped until `CLOUDFLARE_PAGES_PROJECT` is set); API on Render, which deploys after checks pass | `.github/workflows/web.yml`, [docs/web-deploy.md](docs/web-deploy.md) |
 | Usage caps | 10 sessions per user per UTC month; 40 user messages per session | `SESSION_LIMITS` in `packages/contracts/src/sessions.ts` |
-| Rate limits | Sign-up, verification resends and password resets: 3 per 15 minutes per IP; uploads: 10 per hour per user | `apps/server/src/lib/auth-rate-limit.constants.ts`, `apps/server/src/app/throttle/throttle.constants.ts` |
+| Rate limits | Sign-up, verification resends and password resets: 3 per 15 minutes per IP; uploads: 10 per hour per user | `apps/server/src/lib/auth/auth-rate-limit.constants.ts`, `apps/server/src/app/throttle/throttle.constants.ts` |
 | Client IP | Read from the header named by `TRUSTED_CLIENT_IP_HEADER` (`cf-connecting-ip` on Render) | `apps/server/src/lib/client-ip` |
 | Compaction | Claude summarises the history at 100,000 input tokens | `COMPACTION_TRIGGER_TOKENS` and `COMPACTION_INSTRUCTIONS` in `agent.constants.ts` |
 | Models | `claude-sonnet-5-5` at medium effort, up to 10 steps a turn | `AGENT_MODEL`, `AGENT_EFFORT`, `AGENT_MAX_STEPS` in `agent.constants.ts` |
 | Model disclosure | The agent may say it is built on Anthropic's technology only when asked | `AGENT_PERSONA` in `app-config.ts` |
 | Uploads | PDF, PNG or JPEG up to 5 MB, under `pending/` until committed, in Cloudflare R2 | `UPLOAD_PURPOSES` in `packages/contracts/src/uploads.ts`, [docs/r2-setup.md](docs/r2-setup.md) |
-| Email | Resend, from `APP_CONFIG.email.from` (Resend's test sender, which only reaches your own Resend account's address, until you verify a domain); strict verification (no session until verified) | `apps/server/src/lib/email`, `apps/server/src/lib/auth.ts` |
+| Email | Resend, from `APP_CONFIG.email.from` (Resend's test sender, which only reaches your own Resend account's address, until you verify a domain); strict verification (no session until verified) | `apps/server/src/lib/email`, `apps/server/src/lib/auth/auth.ts` |
 
 ## License
 

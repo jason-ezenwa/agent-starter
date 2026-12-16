@@ -1,6 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { getTestDatabase } from '../../../test/integration/database';
+import { getTestDatabase } from '../../../../test/integration/database';
 
 export const TEST_ORIGIN = 'http://localhost:5173';
 export const TEST_PASSWORD = 'correct-horse-battery';

@@ -1,7 +1,7 @@
 import { inject } from 'vitest';
 import { R2_TEST_CONFIG } from './fake-r2';
 
-// Loaded as the first setup file, before anything imports app code: src/lib/auth.ts
+// Loaded as the first setup file, before anything imports app code: src/lib/auth/auth.ts
 // opens its Mongo connection from these values at import time.
 process.env.MONGODB_URI = inject('mongoUri');
 process.env.APP_ENV = 'test';

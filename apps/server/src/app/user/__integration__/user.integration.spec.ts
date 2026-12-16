@@ -6,7 +6,7 @@ import { getTestDatabase } from '../../../../test/integration/database';
 import {
   signUp,
   TEST_ORIGIN,
-} from '../../../lib/__integration__/sign-up.fixture';
+} from '../../../lib/auth/__integration__/sign-up.fixture';
 
 describe('User (integration)', () => {
   let app: INestApplication;

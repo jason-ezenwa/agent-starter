@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import { auth } from '../src/lib/auth';
+import { auth } from '../src/lib/auth/auth';
 
 const DEMO_USER = {
   name: 'Demo User',

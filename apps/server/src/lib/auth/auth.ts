@@ -11,16 +11,16 @@ import {
 } from './auth.constants';
 import { AUTH_RATE_LIMIT_RULES } from './auth-rate-limit.constants';
 import type { PasswordResetHookInput } from './auth.types';
-import { RESOLVED_CLIENT_IP_HEADER } from './client-ip/client-ip.constants';
-import { DATABASE_NAME, getMongoUri } from './database';
+import { RESOLVED_CLIENT_IP_HEADER } from '../client-ip/client-ip.constants';
+import { DATABASE_NAME, getMongoUri } from '../database';
 import type {
   PasswordResetEmailInput,
   VerificationEmailInput,
-} from './email/email.types';
-import { sendPasswordResetEmail } from './email/password-reset-email';
-import { sendVerificationEmail } from './email/verification-email';
-import { TRUSTED_ORIGINS } from './trusted-origins';
-import { DEV_WEB_ORIGIN } from './trusted-origins.constants';
+} from '../email/email.types';
+import { sendPasswordResetEmail } from '../email/password-reset-email';
+import { sendVerificationEmail } from '../email/verification-email';
+import { TRUSTED_ORIGINS } from '../trusted-origins';
+import { DEV_WEB_ORIGIN } from '../trusted-origins.constants';
 import { checkUserNameBeforeSaving } from './user-name-guard';
 
 config();

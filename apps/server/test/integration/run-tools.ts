@@ -2,7 +2,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Types } from 'mongoose';
 import request from 'supertest';
 import { expect } from 'vitest';
-import { TEST_ORIGIN } from '../../src/lib/__integration__/sign-up.fixture';
+import { TEST_ORIGIN } from '../../src/lib/auth/__integration__/sign-up.fixture';
 import { getTestDatabase } from './database';
 import { fakeAnthropicApi } from './fake-anthropic-api';
 

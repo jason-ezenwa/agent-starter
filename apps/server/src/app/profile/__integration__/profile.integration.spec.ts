@@ -8,7 +8,7 @@ import { fakeR2 } from '../../../../test/integration/fake-r2';
 import {
   signUp,
   TEST_ORIGIN,
-} from '../../../lib/__integration__/sign-up.fixture';
+} from '../../../lib/auth/__integration__/sign-up.fixture';
 import { ProfileGateModule } from '../profile-gate.module';
 import { RequireProfileGuard } from '../require-profile.guard';
 
