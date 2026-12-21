@@ -1,4 +1,5 @@
 import { PageHeader } from '@/components/app-frame/page-header'
+import { InstallAppCard } from '@/features/install-app/components/install-app-card'
 import { AccountDetails } from '@/features/profile/components/account-details'
 import { ProfileAnswers } from '@/features/profile/components/profile-answers'
 
@@ -10,6 +11,7 @@ export function ProfilePage() {
         <div className="flex w-full max-w-180 flex-col gap-3 md:gap-4">
           <AccountDetails />
           <ProfileAnswers />
+          <InstallAppCard />
         </div>
       </div>
     </>
