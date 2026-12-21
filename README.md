@@ -144,6 +144,7 @@ Change them to suit yours.
 | Model disclosure | The agent may say it is built on Anthropic's technology only when asked | `AGENT_PERSONA` in `app-config.ts` |
 | Uploads | PDF, PNG or JPEG up to 5 MB, under `pending/` until committed, in Cloudflare R2 | `UPLOAD_PURPOSES` in `packages/contracts/src/uploads.ts`, [docs/r2-setup.md](docs/r2-setup.md) |
 | Email | Resend, from `APP_CONFIG.email.from` (Resend's test sender, which only reaches your own Resend account's address, until you verify a domain); strict verification (no session until verified) | `apps/server/src/lib/email`, `apps/server/src/lib/auth/auth.ts` |
+| Installable app | Installs as a PWA opening at `/home`; icons drawn from `favicon.svg` at build time on the app's ground; offline it opens the shell and says so, nothing from the API is cached; updates apply on the next open | `pwa` in `apps/web/vite.config.ts`, `apps/web/src/features/install-app` |
 
 ## License
 
