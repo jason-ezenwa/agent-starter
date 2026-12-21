@@ -1,6 +1,7 @@
 import { APP_CONFIG } from '@agent-app/contracts'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { InstallAppButton } from '@/features/install-app/components/install-app-button'
 import { PATHS } from '@/lib/auth/auth.constants'
 
 // A placeholder hero: say what your agent does here.
@@ -21,9 +22,7 @@ export function LandingHero() {
           <Button asChild variant="primary" size="xl">
             <Link to={PATHS.signUp}>Get started</Link>
           </Button>
-          <Button asChild variant="secondary" size="xl">
-            <Link to={PATHS.signIn}>Sign in</Link>
-          </Button>
+          <InstallAppButton />
         </div>
       </div>
     </section>

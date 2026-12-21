@@ -1,12 +1,13 @@
+import { APP_CONFIG } from '@agent-app/contracts'
 import { Button } from '@/components/ui/button'
 import { InstallApp } from './install-app'
 
-// The landing header's Install button.
+// The landing hero's second action, beside Get started.
 export function InstallAppButton() {
   return (
     <InstallApp>
-      <Button variant="ghost" size="touch">
-        Install app
+      <Button variant="secondary" size="xl">
+        Install {APP_CONFIG.name}
       </Button>
     </InstallApp>
   )
